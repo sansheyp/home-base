@@ -67,25 +67,37 @@ var S={me:'Alex',tab:'home',food:'budget',
 bills:[{n:'Electricity',e:'⚡',a:186.4,d:2,p:false},{n:'Internet',e:'📶',a:79,d:6,p:false},{n:'Water',e:'💧',a:94.2,d:12,p:false},{n:'Car insurance',e:'🚗',a:61.5,d:19,p:false},{n:'Phone plan',e:'📱',a:45,d:-3,p:true}],
 chores:[{n:'Take bins out',e:'🗑️',w:'Alex',f:'Weekly',x:false},{n:'Vacuum living areas',e:'🧹',w:'Sam',f:'Weekly',x:false},{n:'Clean bathroom',e:'🛁',w:'Sam',f:'Weekly',x:true},{n:'Wipe kitchen benches',e:'🧽',w:'Alex',f:'Daily',x:false},{n:'Laundry and folding',e:'🧺',w:'Alex',f:'Twice weekly',x:false}],
 spend:[{s:'Coles',a:58.2,d:'Mon'},{s:'Aldi',a:41.15,d:'Wed'},{s:'Veg market',a:22.4,d:'Thu'},{s:'Fish market',a:20.55,d:'Sat'}],
-list:[{t:'Oat milk',x:false},{t:'Spinach',x:false},{t:'Basmati rice',x:true},{t:'Lemons',x:false}],
+list:[],user:null,authed:false,err:'',
 stock:[{n:'Toilet paper',e:'🧻',l:3,c:21},{n:'Dishwasher tablets',e:'🫧',l:9,c:30},{n:'Bin bags',e:'🛍️',l:14,c:30},{n:'Laundry liquid',e:'🧴',l:2,c:28},{n:'Coffee beans',e:'☕',l:6,c:14}],
 rec:[{t:'Chickpea spinach curry',i:'Chickpeas, coconut milk, spinach, curry paste, basmati rice'},{t:'Lemon garlic fish',i:'Firm white fish, lemons, garlic, parsley, olive oil'}]};
 var TABS=[['home','🏠','Home'],['bills','🧾','Bills'],['chores','✅','Chores'],['food','🛒','Food'],['stock','📦','Stock']];
 function spent(){return S.spend.reduce(function(t,x){return t+x.a},0)}
 function left(d){return d<0?'Paid':d===0?'Due today':'Due in '+d+' days'}
-function go(t){S.tab=t;draw()}
+function go(t){S.tab=t;draw();window.scrollTo(0,0)}
 function who(n){S.me=n;draw()}
-function sw(x){S.food=x;draw()}
+function sw(x){S.food=x;draw();window.scrollTo(0,0)}
 function pay(i){S.bills[i].p=!S.bills[i].p;draw()}
 function tick(i){S.chores[i].x=!S.chores[i].x;draw()}
 function swap(i){S.chores[i].w=S.chores[i].w==='Alex'?'Sam':'Alex';draw()}
-function buy(i){S.list[i].x=!S.list[i].x;draw()}
+function buy(i){hbc('toggle',S.list[i])}
 function opened(i){S.stock[i].l=S.stock[i].c;draw()}
-function low(i){S.list.unshift({t:S.stock[i].n,x:false});S.food='list';S.tab='food';draw()}
+function low(i){hbc('add',S.stock[i].n);S.food='list';S.tab='food';draw()}
 function val(id){var e=$('#'+id);var v=e.value.trim();e.value='';return v}
 function addBill(){var n=val('bn'),a=parseFloat(val('ba'));if(n){S.bills.push({n:n,e:'📄',a:a||0,d:7,p:false});draw()}}
 function addChore(){var n=val('cn');if(n){S.chores.push({n:n,e:'✨',w:S.me,f:'Weekly',x:false});draw()}}
-function addItem(){var n=val('li');if(n){S.list.push({t:n,x:false});draw()}}
+function addItem(){var n=val('li');if(n)hbc('add',n)}
+function qa(){var n=val('hq');if(n)hbc('add',n)}
+var QUICK=['Milk','Bread','Eggs','Toilet paper','Bin bags','Coffee','Rice','Onions'];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]})}
+function hbc(f,a){if(window.hb)window.hb[f](a);else toast('Still connecting. Try again in a moment.')}
+function toast(m){var d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-weight:700;z-index:9;max-width:90%';document.body.appendChild(d);setTimeout(function(){d.remove()},2600)}
+function authPanel(){return '<h2>Sign in</h2><div class="hero"><p>Sign in so you and your partner share one live list.</p><button class="act" style="width:100%;padding:12px" onclick="hbc(\'google\')">Continue with Google</button></div><div class="add" style="flex-direction:column"><input id="em" type="email" placeholder="Email" autocomplete="username"><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><button class="ghost" onclick="hbc(\'email\')">Sign in with email instead</button></div>'+(S.err?'<div class="note">'+esc(S.err)+'</div>':'')}
+function listView(){
+if(!S.authed)return '<h2>Shopping list</h2><p style="color:var(--mut)">Connecting…</p>';
+if(!S.user)return authPanel();
+var done=S.list.filter(function(x){return x.x}).length;
+return '<h2>Shopping list</h2><div class="add" style="margin:0 0 10px"><input id="li" placeholder="Add an item" onkeydown="if(event.key===\'Enter\')addItem()"><button class="act" onclick="addItem()">Add</button></div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">'+QUICK.map(function(q){return '<button class="chip" style="border:0;color:inherit;padding:6px 12px" onclick="hbc(\'add\',\''+q+'\')">+ '+q+'</button>'}).join('')+'</div>'+(S.list.length?S.list.map(function(x,i){return '<div class="row"><button class="ck '+(x.x?'on':'')+'" onclick="buy('+i+')" aria-label="Got it">'+(x.x?'✓':'')+'</button><div class="t '+(x.x?'done':'')+'"><b>'+esc(x.t)+'</b>'+(x.by?'<small>'+esc(x.by)+'</small>':'')+'</div><button class="chip" style="border:0;color:inherit" onclick="hbc(\'del\',S.list['+i+'])" aria-label="Remove">✕</button></div>'}).join(''):'<div class="row"><div class="t"><b>Nothing on the list. Nice and stocked.</b></div></div>')+(done?'<button class="ghost" onclick="hbc(\'clear\')">Clear '+done+' ticked</button>':'')+'<div class="note">Shared live with your partner and works offline in shops.</div><button class="chip" style="border:0;color:inherit" onclick="hbc(\'out\')">Sign out ('+esc(S.user.n)+')</button>'}
+
 function addSpend(){var n=val('sn'),a=parseFloat(val('sa'));if(n&&a){S.spend.push({s:n,a:a,d:'Today'});draw()}}
 function scan(){S.spend.push({s:'Woolworths (scanned)',a:34.8,d:'Today'});draw()}
 function addRec(){var t=val('rt'),i=val('ri');if(t){S.rec.unshift({t:t,i:i});draw()}}
@@ -98,17 +110,50 @@ return '<h2>Chores</h2><p style="margin:0 0 10px;color:var(--mut)">'+mine+' left
 function food(){var s=spent(),pc=Math.min(100,s/BUDGET*100);var seg='<div class="seg">'+[['budget','Budget'],['list','List'],['rec','Recipes']].map(function(x){return '<button class="'+(S.food===x[0]?'on':'')+'" onclick="sw(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+'</div>';
 var body='';
 if(S.food==='budget'){body='<div class="hero"><p>'+$$(s)+' spent, '+$$(Math.max(0,BUDGET-s))+' left this week</p><div class="bar"><i class="'+(s>BUDGET?'over':'')+'" style="width:'+pc+'%"></i></div></div><h2>This week</h2>'+S.spend.map(function(x){return '<div class="row"><div class="t"><b>'+x.s+'</b><small>'+x.d+'</small></div><b>'+$$(x.a)+'</b></div>'}).join('')+'<button class="ghost" onclick="scan()">📷 Scan a receipt (demo)</button><div class="add"><input id="sn" placeholder="Shop"><input id="sa" type="number" inputmode="decimal" placeholder="$" style="max-width:90px"><button class="act" onclick="addSpend()">Add</button></div>'}
-if(S.food==='list'){body='<h2>Shopping list</h2>'+S.list.map(function(x,i){return '<div class="row"><button class="ck '+(x.x?'on':'')+'" onclick="buy('+i+')" aria-label="Got it">'+(x.x?'✓':'')+'</button><div class="t '+(x.x?'done':'')+'"><b>'+x.t+'</b></div></div>'}).join('')+'<div class="add"><input id="li" placeholder="Add an item"><button class="act" onclick="addItem()">Add</button></div><div class="note">Full offline mode will keep this list working in shops with no signal.</div>'}
+if(S.food==='list'){body=listView()}
 if(S.food==='rec'){body='<h2>Recipes</h2><div class="rec">'+S.rec.map(function(x){return '<div class="row"><div class="em">🍲</div><div class="t"><b>'+x.t+'</b><small>'+x.i+'</small></div></div>'}).join('')+'</div><button class="ghost" onclick="scanRec()">📷 Scan a recipe photo (demo)</button><input id="rt" placeholder="Recipe name" style="width:100%;margin-bottom:8px"><textarea id="ri" rows="3" placeholder="Ingredients"></textarea><button class="act" onclick="addRec()">Save recipe</button>'}
 return seg+body}
 function stock(){return '<h2>Stock</h2><p style="margin:0 0 10px;color:var(--mut)">Days left are estimated from purchase dates and when you open a new one.</p><div class="stock">'+S.stock.map(function(x,i){var lw=x.l<=4;return '<div class="row"><div class="em">'+x.e+'</div><div class="t"><b>'+x.n+'</b><small class="'+(lw?'due':'')+'">About '+x.l+' days left</small><div class="mini"><i class="'+(lw?'low':'')+'" style="width:'+Math.min(100,x.l/x.c*100)+'%"></i></div></div>'+(lw?'<button class="act" onclick="low('+i+')">Add to list</button>':'<button class="act" style="background:var(--ok)" onclick="opened('+i+')">Opened new</button>')+'</div>'}).join('')+'</div>'}
 function home(){var s=spent(),nb=S.bills.filter(function(b){return!b.p}).sort(function(a,b){return a.d-b.d}).slice(0,2),mc=S.chores.filter(function(c){return c.w===S.me&&!c.x}).slice(0,3),ls=S.stock.filter(function(x){return x.l<=4});
-return '<div class="hero"><p>'+$$(Math.max(0,BUDGET-s))+' left in this week’s grocery budget</p><div class="bar"><i style="width:'+Math.min(100,s/BUDGET*100)+'%"></i></div></div><h2>Coming up</h2><div class="bills">'+nb.map(function(x){return '<div class="row"><div class="em">'+x.e+'</div><div class="t"><b>'+x.n+'</b><small class="'+(x.d<=3?'due':'')+'">'+left(x.d)+'</small></div><b>'+$$(x.a)+'</b></div>'}).join('')+'</div><h2>Yours today</h2><div class="chores">'+(mc.length?mc.map(function(x){return '<div class="row"><div class="em">'+x.e+'</div><div class="t"><b>'+x.n+'</b><small>'+x.f+'</small></div></div>'}).join(''):'<div class="row"><div class="t"><b>All done. Nice work.</b></div></div>')+'</div><h2>Running low</h2><div class="stock">'+(ls.length?ls.map(function(x){return '<div class="row"><div class="em">'+x.e+'</div><div class="t"><b>'+x.n+'</b><small class="due">About '+x.l+' days left</small></div></div>'}).join(''):'<div class="row"><div class="t"><b>Everything is stocked.</b></div></div>')+'</div>'}
-function draw(){var h='<div class="top"><h1>'+(S.tab==='home'?'Hi, '+S.me+' 👋':'Home Base')+'</h1><div class="who" role="group" aria-label="Who is using this phone">'+['Alex','Sam'].map(function(n){return '<button class="'+(S.me===n?'on':'')+'" onclick="who(\''+n+'\')">'+n+'</button>'}).join('')+'</div></div>';
+return '<div class="add" style="margin:16px 0 0"><input id="hq" placeholder="Out of something? Add it to the list" onkeydown="if(event.key===\'Enter\')qa()"><button class="act" onclick="qa()">Add</button></div><div class="hero"><p>'+$$(Math.max(0,BUDGET-s))+' left in this week’s grocery budget</p><div class="bar"><i style="width:'+Math.min(100,s/BUDGET*100)+'%"></i></div></div><h2>Coming up</h2><div class="bills">'+nb.map(function(x){return '<div class="row"><div class="em">'+x.e+'</div><div class="t"><b>'+x.n+'</b><small class="'+(x.d<=3?'due':'')+'">'+left(x.d)+'</small></div><b>'+$$(x.a)+'</b></div>'}).join('')+'</div><h2>Yours today</h2><div class="chores">'+(mc.length?mc.map(function(x){return '<div class="row"><div class="em">'+x.e+'</div><div class="t"><b>'+x.n+'</b><small>'+x.f+'</small></div></div>'}).join(''):'<div class="row"><div class="t"><b>All done. Nice work.</b></div></div>')+'</div><h2>Running low</h2><div class="stock">'+(ls.length?ls.map(function(x){return '<div class="row"><div class="em">'+x.e+'</div><div class="t"><b>'+x.n+'</b><small class="due">About '+x.l+' days left</small></div></div>'}).join(''):'<div class="row"><div class="t"><b>Everything is stocked.</b></div></div>')+'</div>'}
+function draw(){var ae=document.activeElement,aid=ae&&ae.id,av=ae&&ae.value,as=ae&&ae.selectionStart;var h='<div class="top"><h1>'+(S.tab==='home'?'Hi, '+(S.user?S.user.n:S.me)+' 👋':'Home Base')+'</h1><div class="who" role="group" aria-label="Who is using this phone">'+['Alex','Sam'].map(function(n){return '<button class="'+(S.me===n?'on':'')+'" onclick="who(\''+n+'\')">'+n+'</button>'}).join('')+'</div></div>';
 $('#app').innerHTML=h+({home:home,bills:bills,chores:chores,food:food,stock:stock})[S.tab]();
-$('#nav').innerHTML=TABS.map(function(t){return '<button class="'+(S.tab===t[0]?'on':'')+'" onclick="go(\''+t[0]+'\')"><span>'+t[1]+'</span>'+t[2]+'</button>'}).join('');window.scrollTo(0,0)}
+$('#nav').innerHTML=TABS.map(function(t){return '<button class="'+(S.tab===t[0]?'on':'')+'" onclick="go(\''+t[0]+'\')"><span>'+t[1]+'</span>'+t[2]+'</button>'}).join('');if(aid){var n2=document.getElementById(aid);if(n2&&n2.tagName==='INPUT'){n2.value=av;n2.focus();try{n2.setSelectionRange(as,as)}catch(e){}}}}
 draw();
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})}
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithPopup,GoogleAuthProvider,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,addDoc,doc,updateDoc,deleteDoc,onSnapshot,query,orderBy,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+var app=initializeApp({apiKey:"AIzaSyDqL897tOqmu93GmJGBEn6D5xsNirHxrF4",authDomain:"home-base-8b6f8.firebaseapp.com",projectId:"home-base-8b6f8",storageBucket:"home-base-8b6f8.firebasestorage.app",messagingSenderId:"895849520971",appId:"1:895849520971:web:8be0e7871003a95a26d2ce"});
+var auth=getAuth(app);
+var db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
+var col=collection(db,'list'),unsub=null;
+function first(u){return(u.displayName||u.email||'').split(/[ @]/)[0]}
+function fail(e){S.err=e.code==='auth/popup-closed-by-user'?'':'Sign-in failed: '+(e.code||e.message);draw()}
+function grab(){var q=new URLSearchParams(location.search).get('add');if(q){S.tab='food';S.food='list';window.hb.add(q);history.replaceState(null,'',location.pathname)}}
+window.hb={
+google:function(){S.err='';signInWithPopup(auth,new GoogleAuthProvider()).catch(fail)},
+email:function(){S.err='';signInWithEmailAndPassword(auth,document.getElementById('em').value.trim(),document.getElementById('pw').value).catch(fail)},
+out:function(){signOut(auth)},
+add:function(t){
+if(!auth.currentUser){toast('Sign in first');S.tab='food';S.food='list';draw();return}
+var by=first(auth.currentUser);
+t.split(',').map(function(s){return s.trim()}).filter(Boolean).forEach(function(n){
+n=n.slice(0,80);
+if(S.list.some(function(x){return!x.x&&x.t.toLowerCase()===n.toLowerCase()})){toast(n+' is already on the list');return}
+addDoc(col,{t:n,done:false,by:by,at:serverTimestamp()}).catch(function(e){toast('Couldn’t save: '+e.code)});
+toast('Added '+n)})},
+toggle:function(x){updateDoc(doc(db,'list',x.id),{done:!x.x})},
+del:function(x){deleteDoc(doc(db,'list',x.id))},
+clear:function(){S.list.filter(function(x){return x.x}).forEach(function(x){deleteDoc(doc(db,'list',x.id))})}
+};
+onAuthStateChanged(auth,function(u){
+if(unsub){unsub();unsub=null}
+S.authed=true;S.user=u?{n:first(u)}:null;
+if(u){unsub=onSnapshot(query(col,orderBy('at')),function(s){S.list=s.docs.map(function(d){var v=d.data();return{id:d.id,t:v.t,x:!!v.done,by:v.by||''}});draw()},function(e){toast('Can’t load list: '+e.code)});grab()}else{S.list=[]}
+draw()});
 </script>
 </body>
 </html>
