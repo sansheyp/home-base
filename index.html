@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Home Base</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#d6ecff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Home Base">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4faff;--card:#fff;--ink:#26324a;--mut:#74829c;--line:#e3ecf6;--sky:#d6ecff;--blush:#ffe1e9;--butter:#fff1c2;--mint:#d5f5e6;--pri:#4a9eea;--warn:#ef7d57;--ok:#3dbb86;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161b27;--card:#212939;--ink:#eef2fb;--mut:#9aa7c0;--line:#2f3a52;--sky:#23405c;--blush:#4a2f3b;--butter:#4a4126;--mint:#244538;--pri:#7cc5ff;--warn:#ff9b78;--ok:#6fdcae;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161b27;--card:#212939;--ink:#eef2fb;--mut:#9aa7c0;--line:#2f3a52;--sky:#23405c;--blush:#4a2f3b;--butter:#4a4126;--mint:#244538;--pri:#7cc5ff;--warn:#ff9b78;--ok:#6fdcae;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Nunito,system-ui,sans-serif;padding-bottom:96px}
+h1,h2{font-family:Fredoka,Nunito,sans-serif;font-weight:600;margin:0}
+h1{font-size:28px}h2{font-size:20px;margin:22px 0 10px}
+main{max-width:560px;margin:0 auto;padding:18px 16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.who{display:flex;background:var(--card);border-radius:99px;padding:3px;border:1px solid var(--line)}
+.who button{border:0;background:none;color:var(--mut);font:700 14px Nunito,sans-serif;padding:6px 12px;border-radius:99px}
+.who button.on{background:var(--pri);color:#fff}
+.hero{background:var(--sky);border-radius:28px 28px 28px 8px;padding:18px;margin-top:16px}
+.hero p{margin:0 0 10px;font-weight:700}
+.bar{height:16px;background:var(--card);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pri);border-radius:99px}
+.bar i.over{background:var(--warn)}
+.row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;margin-bottom:8px;background:var(--card);border:1px solid var(--line)}
+.row .em{font-size:24px;width:40px;height:40px;display:grid;place-items:center;border-radius:14px}
+.row .t{flex:1;min-width:0}.row b{display:block}.row small{color:var(--mut)}
+.bills .em{background:var(--butter)}.chores .em{background:var(--mint)}.stock .em{background:var(--blush)}.rec .em{background:var(--sky)}
+button.act{border:0;background:var(--pri);color:#fff;font:800 14px Nunito,sans-serif;padding:8px 14px;border-radius:99px}
+button.ghost{border:1.5px dashed var(--pri);background:none;color:var(--pri);font:800 14px Nunito,sans-serif;padding:10px 14px;border-radius:99px;width:100%;margin-bottom:10px}
+.chip{font:700 12px Nunito,sans-serif;padding:3px 10px;border-radius:99px;background:var(--blush)}
+.chip.me{background:var(--mint)}
+.due{color:var(--warn);font-weight:800}.done{opacity:.5;text-decoration:line-through}
+.ck{width:28px;height:28px;border-radius:50%;border:2.5px solid var(--pri);background:none;flex:none;color:#fff;font-size:15px}
+.ck.on{background:var(--ok);border-color:var(--ok)}
+.seg{display:flex;gap:6px;margin:16px 0 4px}
+.seg button{flex:1;border:0;padding:9px;border-radius:14px;background:var(--card);color:var(--mut);font:800 14px Nunito,sans-serif;border:1px solid var(--line)}
+.seg button.on{background:var(--butter);color:var(--ink)}
+.add{display:flex;gap:8px;margin-top:10px}
+input,textarea{flex:1;min-width:0;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px;font:400 16px Nunito,sans-serif}
+textarea{width:100%;margin-bottom:8px}
+.mini{height:8px;background:var(--line);border-radius:9px;margin-top:6px;overflow:hidden}.mini i{display:block;height:100%;background:var(--ok)}.mini i.low{background:var(--warn)}
+.note{background:var(--butter);border-radius:16px;padding:10px 14px;font-size:14px;margin:12px 0}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{border:0;background:none;color:var(--mut);font:800 12px Nunito,sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 10px;border-radius:14px}
+nav button span{font-size:22px}nav button.on{color:var(--pri);background:var(--sky)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+var $=function(s){return document.querySelector(s)};
+var T=new Date();T.setHours(0,0,0,0);
+function fmt(n){return new Date(T.getTime()+n*864e5).toLocaleDateString('en-AU',{day:'numeric',month:'short'})}
+function $$(n){return '$'+n.toFixed(2)}
+var BUDGET=200;
+var S={me:'Alex',tab:'home',food:'budget',
+bills:[{n:'Electricity',e:'⚡',a:186.4,d:2,p:false},{n:'Internet',e:'📶',a:79,d:6,p:false},{n:'Water',e:'💧',a:94.2,d:12,p:false},{n:'Car insurance',e:'🚗',a:61.5,d:19,p:false},{n:'Phone plan',e:'📱',a:45,d:-3,p:true}],
+chores:[{n:'Take bins out',e:'🗑️',w:'Alex',f:'Weekly',x:false},{n:'Vacuum living areas',e:'🧹',w:'Sam',f:'Weekly',x:false},{n:'Clean bathroom',e:'🛁',w:'Sam',f:'Weekly',x:true},{n:'Wipe kitchen benches',e:'🧽',w:'Alex',f:'Daily',x:false},{n:'Laundry and folding',e:'🧺',w:'Alex',f:'Twice weekly',x:false}],
+spend:[{s:'Coles',a:58.2,d:'Mon'},{s:'Aldi',a:41.15,d:'Wed'},{s:'Veg market',a:22.4,d:'Thu'},{s:'Fish market',a:20.55,d:'Sat'}],
+list:[{t:'Oat milk',x:false},{t:'Spinach',x:false},{t:'Basmati rice',x:true},{t:'Lemons',x:false}],
+stock:[{n:'Toilet paper',e:'🧻',l:3,c:21},{n:'Dishwasher tablets',e:'🫧',l:9,c:30},{n:'Bin bags',e:'🛍️',l:14,c:30},{n:'Laundry liquid',e:'🧴',l:2,c:28},{n:'Coffee beans',e:'☕',l:6,c:14}],
+rec:[{t:'Chickpea spinach curry',i:'Chickpeas, coconut milk, spinach, curry paste, basmati rice'},{t:'Lemon garlic fish',i:'Firm white fish, lemons, garlic, parsley, olive oil'}]};
+var TABS=[['home','🏠','Home'],['bills','🧾','Bills'],['chores','✅','Chores'],['food','🛒','Food'],['stock','📦','Stock']];
+function spent(){return S.spend.reduce(function(t,x){return t+x.a},0)}
+function left(d){return d<0?'Paid':d===0?'Due today':'Due in '+d+' days'}
+function go(t){S.tab=t;draw()}
+function who(n){S.me=n;draw()}
+function sw(x){S.food=x;draw()}
+function pay(i){S.bills[i].p=!S.bills[i].p;draw()}
+function tick(i){S.chores[i].x=!S.chores[i].x;draw()}
+function swap(i){S.chores[i].w=S.chores[i].w==='Alex'?'Sam':'Alex';draw()}
+function buy(i){S.list[i].x=!S.list[i].x;draw()}
+function opened(i){S.stock[i].l=S.stock[i].c;draw()}
+function low(i){S.list.unshift({t:S.stock[i].n,x:false});S.food='list';S.tab='food';draw()}
+function val(id){var e=$('#'+id);var v=e.value.trim();e.value='';return v}
+function addBill(){var n=val('bn'),a=parseFloat(val('ba'));if(n){S.bills.push({n:n,e:'📄',a:a||0,d:7,p:false});draw()}}
+function addChore(){var n=val('cn');if(n){S.chores.push({n:n,e:'✨',w:S.me,f:'Weekly',x:false});draw()}}
+function addItem(){var n=val('li');if(n){S.list.push({t:n,x:false});draw()}}
+function addSpend(){var n=val('sn'),a=parseFloat(val('sa'));if(n&&a){S.spend.push({s:n,a:a,d:'Today'});draw()}}
+function scan(){S.spend.push({s:'Woolworths (scanned)',a:34.8,d:'Today'});draw()}
+function addRec(){var t=val('rt'),i=val('ri');if(t){S.rec.unshift({t:t,i:i});draw()}}
+function scanRec(){S.rec.unshift({t:'Sesame noodle bowls (scanned)',i:'Soba noodles, sesame oil, cucumber, spring onion, soy sauce'});draw()}
+function bills(){var b=S.bills.map(function(x,i){return '<div class="row"><div class="em">'+x.e+'</div><div class="t"><b>'+x.n+'</b><small class="'+(x.d<=3&&!x.p?'due':'')+'">'+left(x.d)+(x.p?'':' on '+fmt(x.d))+'</small></div><b>'+$$(x.a)+'</b><button class="act" onclick="pay('+i+')">'+(x.p?'Undo':'Mark paid')+'</button></div>'}).join('');
+return '<h2>Bills</h2><div class="bills">'+b+'</div><div class="note">Reminders arrive 3 days before each due date once push is switched on.</div><div class="add"><input id="bn" placeholder="Bill name"><input id="ba" type="number" inputmode="decimal" placeholder="$" style="max-width:90px"><button class="act" onclick="addBill()">Add</button></div>'}
+function chores(){var mine=S.chores.filter(function(x){return x.w===S.me&&!x.x}).length;
+var c=S.chores.map(function(x,i){return '<div class="row"><button class="ck '+(x.x?'on':'')+'" onclick="tick('+i+')" aria-label="Done">'+(x.x?'✓':'')+'</button><div class="t '+(x.x?'done':'')+'"><b>'+x.e+' '+x.n+'</b><small>'+x.f+'</small></div><button class="chip '+(x.w===S.me?'me':'')+'" style="border:0;color:inherit" onclick="swap('+i+')">'+(x.w===S.me?'Mine':x.w)+'</button></div>'}).join('');
+return '<h2>Chores</h2><p style="margin:0 0 10px;color:var(--mut)">'+mine+' left for you. Tap the name tag to swap who does it.</p><div class="chores">'+c+'</div><div class="add"><input id="cn" placeholder="New chore"><button class="act" onclick="addChore()">Add</button></div>'}
+function food(){var s=spent(),pc=Math.min(100,s/BUDGET*100);var seg='<div class="seg">'+[['budget','Budget'],['list','List'],['rec','Recipes']].map(function(x){return '<button class="'+(S.food===x[0]?'on':'')+'" onclick="sw(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+'</div>';
+var body='';
+if(S.food==='budget'){body='<div class="hero"><p>'+$$(s)+' spent, '+$$(Math.max(0,BUDGET-s))+' left this week</p><div class="bar"><i class="'+(s>BUDGET?'over':'')+'" style="width:'+pc+'%"></i></div></div><h2>This week</h2>'+S.spend.map(function(x){return '<div class="row"><div class="t"><b>'+x.s+'</b><small>'+x.d+'</small></div><b>'+$$(x.a)+'</b></div>'}).join('')+'<button class="ghost" onclick="scan()">📷 Scan a receipt (demo)</button><div class="add"><input id="sn" placeholder="Shop"><input id="sa" type="number" inputmode="decimal" placeholder="$" style="max-width:90px"><button class="act" onclick="addSpend()">Add</button></div>'}
+if(S.food==='list'){body='<h2>Shopping list</h2>'+S.list.map(function(x,i){return '<div class="row"><button class="ck '+(x.x?'on':'')+'" onclick="buy('+i+')" aria-label="Got it">'+(x.x?'✓':'')+'</button><div class="t '+(x.x?'done':'')+'"><b>'+x.t+'</b></div></div>'}).join('')+'<div class="add"><input id="li" placeholder="Add an item"><button class="act" onclick="addItem()">Add</button></div><div class="note">Full offline mode will keep this list working in shops with no signal.</div>'}
+if(S.food==='rec'){body='<h2>Recipes</h2><div class="rec">'+S.rec.map(function(x){return '<div class="row"><div class="em">🍲</div><div class="t"><b>'+x.t+'</b><small>'+x.i+'</small></div></div>'}).join('')+'</div><button class="ghost" onclick="scanRec()">📷 Scan a recipe photo (demo)</button><input id="rt" placeholder="Recipe name" style="width:100%;margin-bottom:8px"><textarea id="ri" rows="3" placeholder="Ingredients"></textarea><button class="act" onclick="addRec()">Save recipe</button>'}
+return seg+body}
+function stock(){return '<h2>Stock</h2><p style="margin:0 0 10px;color:var(--mut)">Days left are estimated from purchase dates and when you open a new one.</p><div class="stock">'+S.stock.map(function(x,i){var lw=x.l<=4;return '<div class="row"><div class="em">'+x.e+'</div><div class="t"><b>'+x.n+'</b><small class="'+(lw?'due':'')+'">About '+x.l+' days left</small><div class="mini"><i class="'+(lw?'low':'')+'" style="width:'+Math.min(100,x.l/x.c*100)+'%"></i></div></div>'+(lw?'<button class="act" onclick="low('+i+')">Add to list</button>':'<button class="act" style="background:var(--ok)" onclick="opened('+i+')">Opened new</button>')+'</div>'}).join('')+'</div>'}
+function home(){var s=spent(),nb=S.bills.filter(function(b){return!b.p}).sort(function(a,b){return a.d-b.d}).slice(0,2),mc=S.chores.filter(function(c){return c.w===S.me&&!c.x}).slice(0,3),ls=S.stock.filter(function(x){return x.l<=4});
+return '<div class="hero"><p>'+$$(Math.max(0,BUDGET-s))+' left in this week’s grocery budget</p><div class="bar"><i style="width:'+Math.min(100,s/BUDGET*100)+'%"></i></div></div><h2>Coming up</h2><div class="bills">'+nb.map(function(x){return '<div class="row"><div class="em">'+x.e+'</div><div class="t"><b>'+x.n+'</b><small class="'+(x.d<=3?'due':'')+'">'+left(x.d)+'</small></div><b>'+$$(x.a)+'</b></div>'}).join('')+'</div><h2>Yours today</h2><div class="chores">'+(mc.length?mc.map(function(x){return '<div class="row"><div class="em">'+x.e+'</div><div class="t"><b>'+x.n+'</b><small>'+x.f+'</small></div></div>'}).join(''):'<div class="row"><div class="t"><b>All done. Nice work.</b></div></div>')+'</div><h2>Running low</h2><div class="stock">'+(ls.length?ls.map(function(x){return '<div class="row"><div class="em">'+x.e+'</div><div class="t"><b>'+x.n+'</b><small class="due">About '+x.l+' days left</small></div></div>'}).join(''):'<div class="row"><div class="t"><b>Everything is stocked.</b></div></div>')+'</div>'}
+function draw(){var h='<div class="top"><h1>'+(S.tab==='home'?'Hi, '+S.me+' 👋':'Home Base')+'</h1><div class="who" role="group" aria-label="Who is using this phone">'+['Alex','Sam'].map(function(n){return '<button class="'+(S.me===n?'on':'')+'" onclick="who(\''+n+'\')">'+n+'</button>'}).join('')+'</div></div>';
+$('#app').innerHTML=h+({home:home,bills:bills,chores:chores,food:food,stock:stock})[S.tab]();
+$('#nav').innerHTML=TABS.map(function(t){return '<button class="'+(S.tab===t[0]?'on':'')+'" onclick="go(\''+t[0]+'\')"><span>'+t[1]+'</span>'+t[2]+'</button>'}).join('');window.scrollTo(0,0)}
+draw();
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})}
+</script>
+</body>
+</html>
