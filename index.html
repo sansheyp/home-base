@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Home Base</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#14110f">
+<meta name="theme-color" content="#faf5f1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Home Base">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#14110f;--card:#1e1a17;--card2:#2a2420;--line:#2f2924;--ink:#f3ede5;--mut:#9b9087;--tan:#cdb18a;--tanink:#1a1511;--warn:#e09a78;--ok:#a9c9a4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+:root{--bg:#faf5f1;--card:#ffffff;--card2:#f1ecf5;--line:#ebe4ec;--ink:#3b3547;--mut:#8c8497;--tan:#6f7fbf;--tanink:#ffffff;--warn:#d9805f;--ok:#6fb59a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 Inter,system-ui,sans-serif;padding-bottom:110px;-webkit-font-smoothing:antialiased}
+body{margin:0;background:linear-gradient(170deg,#f1edf8 0%,#faf3ef 70%) fixed,var(--bg);color:var(--ink);font:400 15px/1.45 Inter,system-ui,sans-serif;padding-bottom:110px;-webkit-font-smoothing:antialiased}
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 h1,h2{font-weight:500;margin:0;letter-spacing:-.01em}
 h1{font-size:22px}h2{font-size:16px;margin:26px 0 12px}
@@ -24,10 +24,10 @@ main{max-width:520px;margin:0 auto;padding:18px}
 .who{display:flex;background:var(--card);border-radius:99px;padding:3px}
 .who button{border:0;background:none;color:var(--mut);font:500 13px Inter,sans-serif;padding:6px 12px;border-radius:99px}
 .who button.on{background:var(--tan);color:var(--tanink)}
-.hero{background:linear-gradient(135deg,#8c7656,#6d5b43);border-radius:24px;padding:20px;margin-top:18px}
+.hero{background:linear-gradient(135deg,#d9d2ee,#f7dacd);border-radius:24px;padding:20px;margin-top:18px}
 .hero p{margin:0 0 14px;font-size:19px;font-weight:500;line-height:1.3}
-.bar{height:6px;background:rgba(255,255,255,.22);border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;background:#fff;border-radius:99px}.bar i.over{background:var(--warn)}
+.bar{height:6px;background:rgba(255,255,255,.6);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--tan);border-radius:99px}.bar i.over{background:var(--warn)}
 .row{display:flex;align-items:center;gap:14px;padding:14px;border-radius:20px;margin-bottom:8px;background:var(--card)}
 .row .em{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:var(--card2);color:var(--tan);flex:none}
 .row .t{flex:1;min-width:0}.row b{display:block;font-weight:500}.row small{color:var(--mut);font-size:13px}
@@ -63,12 +63,21 @@ select{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);co
 .fl{display:block;font-size:12px;color:var(--mut);margin-bottom:10px}.fl input,.fl select{width:100%;margin-top:4px;flex:none}
 .cd{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}
 .ib{border:0;background:var(--card2);color:var(--mut);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;padding:0;flex:none}
-.warnbox{background:#3a2420;color:var(--warn);border-radius:16px;padding:12px 14px;font-size:13px;margin-top:14px}
+.warnbox{background:#fbe6df;color:var(--warn);border-radius:16px;padding:12px 14px;font-size:13px;margin-top:14px}
+.row,.card,.tile,nav,.seg button,.who{box-shadow:0 1px 2px rgba(90,70,110,.05),0 8px 20px rgba(90,70,110,.05)}
+.hc{border-radius:24px;padding:14px 14px 12px;margin-bottom:10px}
+.hc .hh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.hc .hh b{font-weight:500}.hc .hh small{color:var(--mut);font-size:12px}
+.hd{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.hd>div{padding:5px 0;border-radius:14px}.hd>div.td{background:rgba(255,255,255,.55)}
+.hd span{font-size:11px;color:var(--mut);display:block}
+.hd button{width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(60,50,80,.16);background:rgba(255,255,255,.55);padding:0;margin:5px auto 0;display:grid;place-items:center;color:#fff}
+.hd button.on{background:var(--hc);border-color:var(--hc)}.hd button svg{width:16px;height:16px;stroke-width:2.4}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--tan);outline-offset:2px}
 </style>
 </head>
 <body>
 <main id="app"></main>
+<input type="file" id="rf1" accept="image/*" capture="environment" hidden>
+<input type="file" id="rf2" accept="image/*" hidden>
 <nav id="nav"></nav>
 <script>
 var $=function(s){return document.querySelector(s)};
@@ -81,10 +90,9 @@ var P={plus:'<path d="M12 5v14M5 12h14"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16
 var EM={'⚡':'bolt','📶':'wifi','💧':'drop','🚗':'car','📱':'phone','📄':'doc','🗑':'trash','🧹':'broom','🛁':'bath','🧽':'sponge','🧺':'laundry','✨':'sparkle','🧻':'tp','🫧':'bubble','🛍':'bag','🧴':'bottle','☕':'coffee','🍲':'pot'};
 function ic(k){k=String(k).replace(/\uFE0F/g,'');k=EM[k]||k;return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+(P[k]||P.sparkle)+'</svg>'}
 var S={me:'Sanshey',tab:'home',food:'budget',
-bills:[],subs:[],chores:[],spend:[],list:[],user:null,authed:false,err:'',perm:false,ed:null,
+bills:[],subs:[],chores:[],spend:[],receipts:[],scan:null,list:[],user:null,authed:false,err:'',perm:false,ed:null,
 rec:[{t:'Chickpea spinach curry',i:'Chickpeas, coconut milk, spinach, curry paste, basmati rice'},{t:'Lemon garlic fish',i:'Firm white fish, lemons, garlic, parsley, olive oil'}]};
 var TABS=[['home','home','Home'],['bills','bills','Bills'],['chores','chores','Chores'],['food','food','Food'],['subs','card','Subs'],['life','heart','Life']];
-function spent(){return S.spend.reduce(function(t,x){return t+x.a},0)}
 function left(d){return d<0?'Paid':d===0?'Due today':'Due in '+d+' days'}
 function go(t){S.tab=t;draw();window.scrollTo(0,0)}
 function who(n){S.me=n;draw()}
@@ -122,7 +130,7 @@ var sub=its.reduce(function(t,o){return t+(o.x.x?0:o.x.q*o.x.p)},0);
 h+='<h2 style="display:flex;justify-content:space-between;align-items:baseline"><span><i class="cd" style="background:'+CC[a]+'"></i>'+a+'</span>'+(sub?'<small style="color:var(--mut);font-weight:400">'+$$(sub)+'</small>':'')+'</h2>'+its.map(function(o){return irow(o.x,o.i)}).join('')});
 return h+(done?'<button class="ghost" onclick="hbc(\'clear\')">Clear '+done+' ticked</button>':'')+'<div class="note">Tap an item to edit quantity, price or aisle. Shared live and works offline.</div><button class="chip" style="border:0;color:inherit" onclick="hbc(\'out\')">Sign out ('+esc(S.user.n)+')</button> <small style="color:var(--mut)">'+esc(S.user.e||'')+'</small>'}
 S.life={w:'Sanshey',set:0,h:{Sanshey:[{n:'Gym',d:[1,0,1,1,0,0,0]},{n:'Drink water',d:[1,1,1,1,0,0,0]},{n:'Read 20 pages',d:[1,1,0,1,0,0,0]},{n:'Meditate',d:[0,1,0,0,0,0,0]},{n:'10k steps',d:[1,0,1,0,0,0,0]}],Malisha:[{n:'Yoga',d:[1,1,0,1,0,0,0]},{n:'Drink water',d:[1,1,1,1,0,0,0]},{n:'Skincare',d:[1,1,1,1,0,0,0]},{n:'Read',d:[0,1,1,0,0,0,0]},{n:'Early night',d:[1,0,1,0,0,0,0]}]},wat:{Sanshey:3,Malisha:5},sl:{Sanshey:7,Malisha:8},mood:{Sanshey:'Good',Malisha:'Great'},goals:[{n:'Read 12 books this year',p:50,due:'31 Dec'},{n:'Exercise 3 times a week',p:70,due:'31 Dec'},{n:'Learn a new skill',p:30,due:'31 Dec'},{n:'Save for the next trip',p:20,due:'31 Dec'}],wins:['Finished the quarterly tax work','Cooked at home four nights in a row'],notes:[]};
-var DAYS=['M','T','W','T','F','S','S'],DI=(new Date().getDay()+6)%7,MOODS=['Low','Okay','Good','Great'],EV=[5,12,18,19,26];
+var HC=[['#dbe6f3','#7f9bc4'],['#d4eceb','#6fb3ad'],['#dcebe0','#7fb591'],['#e5def0','#9a8cc0'],['#f8e3da','#d99a86']],DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],DAYS=['M','T','W','T','F','S','S'],DI=(new Date().getDay()+6)%7,MOODS=['Low','Okay','Good','Great'],EV=[5,12,18,19,26];
 function lw(n){S.life.w=n;draw()}
 function hab(i,j){var h=S.life.h[S.life.w][i];h.d[j]=h.d[j]?0:1;draw()}
 function water(d){var L=S.life,w=L.w;L.wat[w]=Math.max(0,Math.min(12,L.wat[w]+d));draw()}
@@ -136,7 +144,7 @@ function life(){var L=S.life,w=L.w;if(!L.set){L.set=1;if(L.h[S.me])L.w=w=S.me}
 var hh=L.h[w],dn=hh.filter(function(h){return h.d[DI]}).length;
 var seg='<div class="seg">'+['Sanshey','Malisha'].map(function(n){return '<button class="'+(w===n?'on':'')+'" onclick="lw(\''+n+'\')">'+n+'</button>'}).join('')+'</div>';
 var hero='<div class="hero"><p>“Small steps make big changes.”</p><span style="opacity:.8;font-size:13px">'+dn+' of '+hh.length+' habits done today</span></div>';
-var hab='<h2>Habits</h2><div class="card"><div class="hg"><span></span>'+DAYS.map(function(x,j){return '<span class="hl" style="'+(j===DI?'color:var(--tan)':'')+'">'+x+'</span>'}).join('')+'<span></span></div>'+hh.map(function(h,i){return '<div class="hg"><span class="l">'+esc(h.n)+'</span>'+h.d.map(function(v,j){return '<button class="dot '+(v?'on ':'')+(j===DI?'td':'')+'" onclick="hab('+i+','+j+')" aria-label="'+esc(h.n)+'"></button>'}).join('')+'<span class="hl">'+Math.round(h.d.reduce(function(a,b){return a+b},0)/7*100)+'%</span></div>'}).join('')+'</div>';
+var hab='<h2>Habits</h2>'+hh.map(function(h,i){var c=HC[i%5],n=h.d.reduce(function(a,b){return a+b},0);return '<div class="hc" style="background:'+c[0]+';--hc:'+c[1]+'"><div class="hh"><b>'+esc(h.n)+'</b><small>'+n+' of 7 this week</small></div><div class="hd">'+h.d.map(function(v,j){return '<div class="'+(j===DI?'td':'')+'"><span>'+DN[j]+'</span><button class="'+(v?'on':'')+'" onclick="hab('+i+','+j+')" aria-label="'+esc(h.n)+' '+DN[j]+'">'+(v?ic('check'):'')+'</button></div>'}).join('')+'</div></div>'}).join('');
 var well='<h2>Wellness</h2><div class="tiles">'+stp('water','Water',L.wat[w],'/8')+stp('sleepH','Sleep',L.sl[w],'h')+'<div class="tile" onclick="mood()" style="cursor:pointer"><b>'+L.mood[w]+'</b><small>Mood, tap to change</small></div></div>';
 var goals='<h2>Goals</h2>'+L.goals.map(function(g,i){return '<div class="row" onclick="goal('+i+')" style="cursor:pointer"><div class="t"><b>'+esc(g.n)+'</b><small>Due '+g.due+'</small><div class="mini"><i style="width:'+g.p+'%"></i></div></div><span class="chip'+(g.p>=100?' me':'')+'">'+(g.p>=100?'Done':g.p?g.p+'%':'Not started')+'</span></div>'}).join('')+'<div class="note">Tap a goal to add 10%.</div>';
 var N=new Date(),fi=(new Date(N.getFullYear(),N.getMonth(),1).getDay()+6)%7,ln=new Date(N.getFullYear(),N.getMonth()+1,0).getDate(),c=DAYS.map(function(x){return '<span>'+x+'</span>'}).join('');
@@ -145,8 +153,36 @@ var cal='<h2>'+N.toLocaleDateString('en-AU',{month:'long',year:'numeric'})+'</h2
 var jr='<h2>Journal</h2><div class="add" style="margin-top:0"><input id="jn" placeholder="Write a quick note" onkeydown="if(event.key===\'Enter\')lnote()"><button class="act" onclick="lnote()">Save</button></div>'+L.notes.slice(0,3).map(function(n){return '<div class="row" style="margin-top:8px"><div class="t"><b style="font-weight:400">'+esc(n)+'</b></div></div>'}).join('');
 var wn='<h2>Little wins</h2><div class="add" style="margin-top:0"><input id="wn" placeholder="Add a little win" onkeydown="if(event.key===\'Enter\')lwin()"><button class="act" onclick="lwin()">Add</button></div><div class="rec" style="margin-top:8px">'+L.wins.slice(0,4).map(function(n){return '<div class="row"><div class="em">'+ic('sparkle')+'</div><div class="t"><b style="font-weight:400">'+esc(n)+'</b></div></div>'}).join('')+'</div>';
 return seg+hero+hab+well+goals+cal+jr+wn}
-function addSpend(){var n=val('sn'),a=parseFloat(val('sa'));if(n&&a){S.spend.push({s:n,a:a,d:'Today'});draw()}}
-function scan(){S.spend.push({s:'Woolworths (scanned)',a:34.8,d:'Today'});draw()}
+function iso(t){return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)}
+function monday(d){if(!d)return '';var t=new Date(d+'T12:00:00');t.setDate(t.getDate()-(t.getDay()+6)%7);return iso(t)}
+function rtot(r){return r.total>0?r.total:(r.items||[]).reduce(function(a,x){return a+(x.p||0)},0)}
+function spent(){var m=monday(iso(T));return S.receipts.reduce(function(a,r){return a+(monday(r.date)===m?rtot(r):0)},0)}
+function addSpend(){var n=val('sn'),a=parseFloat(val('sa'));if(n&&a)put('receipts',null,{store:n,date:iso(T),total:a,items:[]})}
+function shrink(f){return new Promise(function(ok,no){var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var k=Math.min(1,2000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85).split(',')[1])};im.onerror=function(){no(new Error('unreadable photo'))};im.src=u})}
+async function doScan(f){if(!S.user){toast('Sign in first');return}S.tab='food';S.food='budget';S.scan={busy:1};draw();
+try{if(!window.hb||!window.hb.scan)throw new Error('scanner not loaded');var r=await window.hb.scan(await shrink(f));r.items=(r.items||[]).map(function(x){return{n:x.n||'',g:String(x.g||x.n||'').toLowerCase(),q:x.q>0?x.q:1,p:x.p||0,c:AISLES.indexOf(x.c)<0?catOf(x.n||''):x.c}});r.store=r.store||'';r.date=/^\d{4}-\d\d-\d\d$/.test(r.date||'')?r.date:iso(T);S.scan={r:r}}catch(e){S.scan={err:'Could not read that receipt ('+(e.code||e.message||'error')+'). Try a flatter, brighter photo.'}}draw()}
+function syncScan(){var r=S.scan&&S.scan.r;if(!r)return;var g=function(k){var e=document.getElementById(k);return e?e.value:''};r.store=g('rs');r.date=g('rd')||r.date;r.total=parseFloat(g('rt'))||0;r.items.forEach(function(x,i){x.n=g('rn'+i)||x.n;x.q=parseFloat(g('rq'+i))||1;x.p=parseFloat(g('rp'+i))||0;x.c=g('rc'+i)||x.c})}
+function scanDel(i){syncScan();S.scan.r.items.splice(i,1);draw()}
+function scanSave(){syncScan();var r=S.scan.r;put('receipts',null,{store:r.store||'Receipt',date:r.date,total:r.total||r.items.reduce(function(a,x){return a+x.p},0),items:r.items.filter(function(x){return x.n})});S.scan=null;draw();toast('Receipt saved')}
+function scanView(){var sc=S.scan;if(sc.busy)return '<div class="hero"><p>Reading your receipt…</p><span style="opacity:.75;font-size:13px">This takes a few seconds.</span></div>';
+if(sc.err)return '<div class="warnbox">'+esc(sc.err)+'</div><button class="ghost" style="margin-top:12px" onclick="S.scan=null;draw()">Back</button>';
+var r=sc.r,sum=r.items.reduce(function(a,x){return a+x.p},0);
+return '<h2>Check the receipt</h2><div class="card" style="padding:14px"><label class="fl">Store<input id="rs" value="'+esc(r.store)+'"></label><label class="fl">Date<input id="rd" type="date" value="'+r.date+'"></label><label class="fl">Total paid<input id="rt" type="number" step="0.01" inputmode="decimal" value="'+(r.total||'')+'"></label></div>'+r.items.map(function(x,i){return '<div class="row" style="flex-wrap:wrap;box-shadow:inset 3px 0 0 '+CC[x.c]+'"><input id="rn'+i+'" value="'+esc(x.n)+'" style="flex-basis:100%" aria-label="Item"><input id="rq'+i+'" type="number" inputmode="decimal" value="'+x.q+'" style="max-width:70px" aria-label="Quantity"><input id="rp'+i+'" type="number" step="0.01" inputmode="decimal" value="'+x.p+'" style="max-width:100px" aria-label="Price"><select id="rc'+i+'" aria-label="Category">'+AISLES.map(function(a){return '<option'+(a===x.c?' selected':'')+'>'+a+'</option>'}).join('')+'</select><button class="ib" onclick="scanDel('+i+')" aria-label="Remove">'+ic('x')+'</button></div>'}).join('')+'<div class="note">Items add up to '+$$(sum)+(r.total?', receipt total '+$$(r.total):'')+'. Fix anything that looks wrong, then save.</div><div class="add"><button class="act" onclick="scanSave()">Save receipt</button><button class="chip" style="border:0" onclick="S.scan=null;draw()">Discard</button></div>'}
+function budgetView(){if(S.scan)return scanView();
+var s=spent(),mo=iso(T).slice(0,7),cat={},h='';
+S.receipts.forEach(function(r){if((r.date||'').slice(0,7)!==mo)return;if(r.items&&r.items.length)r.items.forEach(function(x){cat[x.c]=(cat[x.c]||0)+(x.p||0)});else cat.Other=(cat.Other||0)+(r.total||0)});
+var cats=AISLES.filter(function(a){return cat[a]}).sort(function(a,b){return cat[b]-cat[a]}),cm=cats.length?cat[cats[0]]:1;
+h+='<div class="hero"><p>'+$$(s)+' spent, '+$$(Math.max(0,BUDGET-s))+' left this week</p><div class="bar"><i class="'+(s>BUDGET?'over':'')+'" style="width:'+Math.min(100,s/BUDGET*100)+'%"></i></div></div>';
+h+='<div style="display:flex;gap:8px;margin:12px 0"><button class="act" style="flex:1;padding:13px" onclick="document.getElementById(\'rf1\').click()">Scan receipt</button><button class="ghost" style="flex:1;margin:0" onclick="document.getElementById(\'rf2\').click()">Choose photo</button></div>';
+h+='<h2>This month by category</h2>'+(cats.length?cats.map(function(a){return '<div class="row" style="display:block"><div style="display:flex;justify-content:space-between"><span><i class="cd" style="background:'+CC[a]+'"></i>'+a+'</span><b style="font-weight:500">'+$$(cat[a])+'</b></div><div class="mini"><i style="width:'+Math.round(cat[a]/cm*100)+'%;background:'+CC[a]+'"></i></div></div>'}).join(''):'<div class="row"><div class="t"><b style="font-weight:400;color:var(--mut)">Scan a receipt to see where the money goes.</b></div></div>');
+var wks=[],k;for(k=5;k>=0;k--)wks.push(monday(iso(new Date(T.getTime()-k*7*864e5))));
+var ws=wks.map(function(m){return S.receipts.reduce(function(a,r){return a+(monday(r.date)===m?rtot(r):0)},0)}),mx=Math.max(BUDGET,Math.max.apply(null,ws));
+h+='<h2>Weekly spend</h2><div class="card" style="padding:14px"><div style="display:flex;align-items:flex-end;gap:8px">'+ws.map(function(v,i){return '<div style="flex:1;text-align:center;font-size:11px;color:var(--mut)"><div style="height:'+Math.round(v/mx*90)+'px;background:'+(v>BUDGET?'var(--warn)':'var(--tan)')+';border-radius:8px 8px 4px 4px;min-height:2px;margin-bottom:4px"></div>'+fd(wks[i])+'</div>'}).join('')+'</div><div class="note" style="margin:10px 0 0">Budget is '+$$(BUDGET)+' a week.</div></div>';
+var tr={};S.receipts.slice().sort(function(a,b){return(a.date||'').localeCompare(b.date||'')}).forEach(function(r){(r.items||[]).forEach(function(x){if(x.g&&x.q>0&&x.p>0)(tr[x.g]=tr[x.g]||[]).push(x.p/x.q)})});
+var tl=Object.keys(tr).filter(function(k){return tr[k].length>=2}).map(function(k){var a=tr[k];return{k:k,f:a[0],l:a[a.length-1],n:a.length}}).sort(function(a,b){return b.n-a.n}).slice(0,8);
+h+='<h2>Price changes</h2>'+(tl.length?tl.map(function(x){var pc=(x.l-x.f)/x.f*100;return '<div class="row"><div class="t"><b>'+esc(x.k)+'</b><small>bought '+x.n+' times</small></div><span style="text-align:right"><b style="font-weight:500">'+$$(x.f)+' to '+$$(x.l)+'</b><small class="'+(pc>0.5?'due':'')+'" style="display:block;color:'+(pc<-0.5?'var(--ok)':'var(--mut)')+'">'+(pc>0?'+':'')+pc.toFixed(0)+'%</small></span></div>'}).join(''):'<div class="row"><div class="t"><b style="font-weight:400;color:var(--mut)">Appears once an item shows up on two receipts.</b></div></div>');
+h+='<h2>Recent receipts</h2>'+S.receipts.slice().sort(function(a,b){return(b.date||'').localeCompare(a.date||'')}).slice(0,6).map(function(r){return '<div class="row"><div class="t"><b>'+esc(r.store||'Receipt')+'</b><small>'+fd(r.date)+(r.items&&r.items.length?' · '+r.items.length+' items':'')+'</small></div><b>'+$$(rtot(r))+'</b><button class="ib" onclick="rm(\'receipts\',\''+r.id+'\')" aria-label="Delete">'+ic('x')+'</button></div>'}).join('')+'<div class="add"><input id="sn" placeholder="Add spend by hand: shop"><input id="sa" type="number" inputmode="decimal" placeholder="$" style="max-width:90px"><button class="act" onclick="addSpend()">Add</button></div>'+signNote();
+return h}
 function addRec(){var t=val('rt'),i=val('ri');if(t){S.rec.unshift({t:t,i:i});draw()}}
 function scanRec(){S.rec.unshift({t:'Sesame noodle bowls (scanned)',i:'Soba noodles, sesame oil, cucumber, spring onion, soy sauce'});draw()}
 var FIELDS={bills:[['n','Name','text'],['a','Amount','number'],['due','Due date','date'],['who','Who pays','sel',['Sanshey','Malisha','Split']],['rec','Repeats','sel',['Monthly','Fortnightly','Weekly','Quarterly','Yearly','One-off']],['note','Notes or reference','text']],subs:[['n','Name','text'],['a','Amount','number'],['cyc','Billed','sel',['Monthly','Yearly','Weekly','Fortnightly']],['due','Next renewal','date'],['who','Who pays or uses it','sel',['Sanshey','Malisha','Both']],['trial','Free trial ends (optional)','date'],['note','Notes','text']],chores:[['n','Chore','text'],['who','Assigned to','sel',['Sanshey','Malisha']],['f','Repeats','sel',['Weekly','Daily','Fortnightly','Monthly','One-off']],['due','Due date','date'],['time','Due time','time']]};
@@ -180,7 +216,7 @@ return '<h2>Chores</h2><p style="margin:0 0 12px;color:var(--mut)">'+mine+' left
 return '<div class="row"><button class="ck '+(x.x?'on':'')+'" onclick="put(\'chores\',\''+x.id+'\',{x:'+!x.x+'})" aria-label="Done">'+(x.x?ic('check'):'')+'</button><div class="t '+(x.x?'done':'')+'"><b>'+esc(x.n)+'</b><small class="'+(od?'due':'')+'">'+[x.f,x.due?(od?'Overdue, ':'Due ')+fd(x.due)+(x.time?' '+x.time:''):''].filter(Boolean).join(' · ')+'</small></div><button class="chip '+(x.who===S.me?'me':'')+'" style="border:0" onclick="put(\'chores\',\''+x.id+'\',{who:\''+(x.who==='Sanshey'?'Malisha':'Sanshey')+'\'})">'+(x.who===S.me?'Mine':esc(x.who||''))+'</button>'+eb('chores',x.id)+'</div>'}).join('')+(dn?'<button class="ghost" onclick="clearC()">Clear '+dn+' done</button>':'')+addBtn('chores','Add a chore')+signNote()}
 function food(){var s=spent(),pc=Math.min(100,s/BUDGET*100);var seg='<div class="seg">'+[['budget','Budget'],['list','List'],['rec','Recipes']].map(function(x){return '<button class="'+(S.food===x[0]?'on':'')+'" onclick="sw(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+'</div>';
 var body='';
-if(S.food==='budget'){body='<div class="hero"><p>'+$$(s)+' spent, '+$$(Math.max(0,BUDGET-s))+' left this week</p><div class="bar"><i class="'+(s>BUDGET?'over':'')+'" style="width:'+pc+'%"></i></div></div><h2>This week</h2>'+S.spend.map(function(x){return '<div class="row"><div class="t"><b>'+x.s+'</b><small>'+x.d+'</small></div><b>'+$$(x.a)+'</b></div>'}).join('')+'<button class="ghost" onclick="scan()">'+ic('camera')+' Scan a receipt (demo)</button><div class="add"><input id="sn" placeholder="Shop"><input id="sa" type="number" inputmode="decimal" placeholder="$" style="max-width:90px"><button class="act" onclick="addSpend()">Add</button></div>'}
+if(S.food==='budget'){body=budgetView()}
 if(S.food==='list'){body=listView()}
 if(S.food==='rec'){body='<h2>Recipes</h2><div class="rec">'+S.rec.map(function(x){return '<div class="row"><div class="em">'+ic('pot')+'</div><div class="t"><b>'+x.t+'</b><small>'+x.i+'</small></div></div>'}).join('')+'</div><button class="ghost" onclick="scanRec()">'+ic('camera')+' Scan a recipe photo (demo)</button><input id="rt" placeholder="Recipe name" style="width:100%;margin-bottom:8px"><textarea id="ri" rows="3" placeholder="Ingredients"></textarea><button class="act" onclick="addRec()">Save recipe</button>'}
 return seg+body}
@@ -189,6 +225,7 @@ return '<div class="add" style="margin:16px 0 0"><input id="hq" placeholder="Out
 function draw(){var ae=document.activeElement,aid=ae&&ae.id,av=ae&&ae.value,as=ae&&ae.selectionStart;var h='<div class="top"><div><small class="wb">'+(S.tab==='home'?'Welcome back':'Home Base')+'</small><h1>'+(S.tab==='home'?(S.user?S.user.n:S.me):TITLES[S.tab])+'</h1></div><div class="who" role="group" aria-label="Who is using this phone">'+['Sanshey','Malisha'].map(function(n){return '<button class="'+(S.me===n?'on':'')+'" onclick="who(\''+n+'\')">'+n+'</button>'}).join('')+'</div></div>';
 $('#app').innerHTML=h+(S.perm&&S.user?'<div class="warnbox">Permission denied for <b>'+esc(S.user.e)+'</b>. In Firebase open Firestore Database, then Rules, add this exact email and click Publish.</div>':'')+({home:home,bills:bills,chores:chores,food:food,subs:subs,life:life})[S.tab]();
 $('#nav').innerHTML=TABS.map(function(t){return '<button class="'+(S.tab===t[0]?'on':'')+'" onclick="go(\''+t[0]+'\')">'+ic(t[1])+(S.tab===t[0]?'<em>'+t[2]+'</em>':'')+'</button>'}).join('');if(aid){var n2=document.getElementById(aid);if(n2&&n2.tagName==='INPUT'){n2.value=av;n2.focus();try{n2.setSelectionRange(as,as)}catch(e){}}}}
+try{['rf1','rf2'].forEach(function(id){document.getElementById(id).addEventListener('change',function(){if(this.files[0])doScan(this.files[0]);this.value=''})})}catch(e){}
 draw();
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})}
 </script>
@@ -196,7 +233,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithPopup,GoogleAuthProvider,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,addDoc,doc,updateDoc,deleteDoc,onSnapshot,query,orderBy,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-var app=initializeApp({apiKey:"AIzaSyDqL897tOqmu93GmJGBEn6D5xsNirHxrF4",authDomain:"home-base-8b6f8.firebaseapp.com",projectId:"home-base-8b6f8",storageBucket:"home-base-8b6f8.firebasestorage.app",messagingSenderId:"895849520971",appId:"1:895849520971:web:8be0e7871003a95a26d2ce"});
+var cfg={apiKey:"AIzaSyDqL897tOqmu93GmJGBEn6D5xsNirHxrF4",authDomain:"home-base-8b6f8.firebaseapp.com",projectId:"home-base-8b6f8",storageBucket:"home-base-8b6f8.firebasestorage.app",messagingSenderId:"895849520971",appId:"1:895849520971:web:8be0e7871003a95a26d2ce"};var app=initializeApp(cfg);
 var auth=getAuth(app);
 var db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
 var col=collection(db,'list'),unsub=null;
@@ -222,7 +259,15 @@ toggle:function(x){updateDoc(doc(db,'list',x.id),{done:!x.x})},
 del:function(x){deleteDoc(doc(db,'list',x.id))},
 clear:function(){S.list.filter(function(x){return x.x}).forEach(function(x){deleteDoc(doc(db,'list',x.id))})}
 };
-var COLS=['list','bills','subs','chores'],unsubs=[];
+var MODELS=['gemini-3.6-flash','gemini-2.5-flash'];
+var PROMPT='This is a photo of an Australian supermarket or food-shop receipt. Extract: store (short name such as Coles, Woolworths, Aldi), date (YYYY-MM-DD, empty string if unreadable), total (final amount paid) and every purchased product line. For each line give: n = clean readable product name with size (expand abbreviations), g = generic product name WITH size but without brand, for example full cream milk 2L, q = quantity (1 if not shown, and 1 for loose produce sold by weight), p = total price paid for that line in dollars after any line discount, c = the best category from the allowed values. Do not include subtotals, GST, rounding, loyalty points, payment or change lines.';
+window.hb.scan=async function(b64){
+var A=await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js"),B=await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-ai.js");
+var a=A.getApps().filter(function(x){return x.name==='scan'})[0]||A.initializeApp(cfg,'scan'),ai=B.getAI(a,{backend:new B.GoogleAIBackend()}),Sc=B.Schema,last;
+var schema=Sc.object({properties:{store:Sc.string(),date:Sc.string(),total:Sc.number(),items:Sc.array({items:Sc.object({properties:{n:Sc.string(),g:Sc.string(),q:Sc.number(),p:Sc.number(),c:Sc.enumString({enum:AISLES})}})})}});
+for(var i=0;i<MODELS.length;i++){try{var m=B.getGenerativeModel(ai,{model:MODELS[i],generationConfig:{responseMimeType:'application/json',responseSchema:schema}});var r=await m.generateContent([{inlineData:{mimeType:'image/jpeg',data:b64}},PROMPT]);return JSON.parse(r.response.text())}catch(e){last=e}}
+throw last};
+var COLS=['list','bills','subs','chores','receipts'],unsubs=[];
 onAuthStateChanged(auth,function(u){
 unsubs.forEach(function(f){f()});unsubs=[];S.authed=true;S.perm=false;
 S.user=u?{n:first(u),e:u.email||''}:null;
