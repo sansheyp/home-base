@@ -208,7 +208,7 @@ function payB(id){var x=S.bills.filter(function(b){return b.id===id})[0];if(x.re
 function signNote(){return S.user?'':'<div class="note">Sign in under Food, then List, to load your data.</div>'}
 var SHORT_R={Weekly:'/wk',Fortnightly:'/fn',Monthly:'/mo','Bi-Monthly':'/2mo','10-Weekly':'/10wk',Quarterly:'/qtr','6-Monthly':'/6mo',Yearly:'/yr','One-off':''};
 function billRow(x){if(isEd('bills',x))return form('bills',x);var n=daysTo(x.due),fn=toFn(x.a,x.rec);
-var meta=[];if(x.paid)meta.push('Paid');else{if(x.due)meta.push(dl(x.due)+' · '+fd(x.due));else if(x.rec)meta.push(x.rec);if(fn>0&&x.rec!=='Fortnightly')meta.push($$(fn)+'/fn eq');}if(x.note)meta.push(x.note);
+var meta=[];if(x.paid)meta.push('Paid');else{if(x.due)meta.push(dl(x.due)+' · '+fd(x.due));else if(x.rec)meta.push(x.rec);if(fn>0)meta.push($$(fn/2)+'/wk · '+$$(fn)+'/fn');}if(x.note)meta.push(x.note);
 return '<div class="row"><div class="em">'+ic('bills')+'</div><div class="t '+(x.paid?'done':'')+'"><b>'+esc(x.n)+(x.bucket==='Yes'?' <span class="chip" style="padding:2px 8px;font-size:11px">Bucket</span>':'')+'</b><small class="'+(!x.paid&&n!==null&&n<=3?'due':'')+'">'+esc(meta.join(' · '))+'</small></div><span style="text-align:right"><b>'+$$(x.a||0)+'</b><small style="display:block;color:var(--mut);font-size:11px">'+(SHORT_R[x.rec]||'')+'</small></span>'+(x.paid||!x.due?'':'<button class="act" onclick="payB(\''+x.id+'\')">Paid</button>')+eb('bills',x.id)+'</div>'}
 function bills(){
 var allActive=S.bills.filter(function(x){return!x.paid});
@@ -221,16 +221,16 @@ var sPFn=sPers.reduce(function(t,x){return t+toFn(x.a,x.rec)},0),sPWk=sPFn/2;
 var mPFn=mPers.reduce(function(t,x){return t+toFn(x.a,x.rec)},0),mPWk=mPFn/2;
 var sSubFn=S.subs.filter(function(x){return x.who==='Sanshey'}).reduce(function(t,x){return t+toFn(x.a,x.cyc)},0);
 var mSubFn=S.subs.filter(function(x){return x.who==='Malisha'}).reduce(function(t,x){return t+toFn(x.a,x.cyc)},0);
-var bkt=joint.filter(function(x){return x.bucket==='Yes'}),bktFn=bkt.reduce(function(t,x){return t+toFn(x.a,x.rec)},0);
+var bkt=joint.filter(function(x){return x.bucket==='Yes'}),bktFn=bkt.reduce(function(t,x){return t+toFn(x.a,x.rec)},0),bktWk=bktFn/2;
 var v=S.view;
-var heroTitle=v==='Sanshey'?$$(sJFn)+'/fn joint (55%)':v==='Malisha'?$$(mJWk)+'/wk joint (45%)':$$(jFn)+'/fn total joint';
-var heroSub=v==='Sanshey'?'Joint: '+$$(sJWk)+'/wk · '+$$(sJFn)+'/fn · Personal bills & subs: '+$$(sPFn+sSubFn)+'/fn':v==='Malisha'?'Joint: '+$$(mJWk)+'/wk · '+$$(mJFn)+'/fn · Personal bills & subs: '+$$(mPWk+mSubFn/2)+'/wk ('+$$(mPFn+mSubFn)+'/fn)':'55% Sanshey: '+$$(sJFn)+'/fn ('+$$(sJWk)+'/wk) · 45% Malisha: '+$$(mJWk)+'/wk ('+$$(mJFn)+'/fn)';
+var heroTitle=v==='Sanshey'?$$(sJWk)+'/wk joint (55%)':v==='Malisha'?$$(mJWk)+'/wk joint (45%)':$$(jWk)+'/wk total joint';
+var heroSub=v==='Sanshey'?'Joint: '+$$(sJWk)+'/wk ('+$$(sJFn)+'/fn) · Personal bills & subs: '+$$(sPWk+sSubFn/2)+'/wk ('+$$(sPFn+sSubFn)+'/fn)':v==='Malisha'?'Joint: '+$$(mJWk)+'/wk ('+$$(mJFn)+'/fn) · Personal bills & subs: '+$$(mPWk+mSubFn/2)+'/wk ('+$$(mPFn+mSubFn)+'/fn)':'55% Sanshey: '+$$(sJWk)+'/wk ('+$$(sJFn)+'/fn) · 45% Malisha: '+$$(mJWk)+'/wk ('+$$(mJFn)+'/fn)';
 var h='<div class="hero" style="margin-top:0"><p style="margin:0 0 4px">'+heroTitle+'</p><span style="opacity:.8;font-size:13px">'+heroSub+'</span></div>';
-h+='<div class="tiles" style="margin-top:10px"><div class="tile"><b>'+$$(sJFn)+'</b><small>Sanshey 55%/fn</small></div><div class="tile"><b>'+$$(mJWk)+'</b><small>Malisha 45%/wk</small></div><div class="tile"><b>'+$$(bktFn)+'</b><small>Bucket/fn</small></div></div>';
-if(bkt.length){h+='<div class="card" style="padding:12px 14px;margin-top:10px;font-size:13px"><b>Annual & Quarterly Bucket Set-Aside</b><div style="color:var(--mut);margin-top:3px">'+$$(bktFn/2)+'/wk · '+$$(bktFn)+'/fn ('+$$(bktFn*26)+'/yr) across '+bkt.map(function(x){return esc(x.n)}).join(', ')+'</div></div>'}
+h+='<div class="tiles" style="margin-top:10px"><div class="tile"><b>'+$$(sJWk)+'</b><small>Sanshey 55%/wk</small></div><div class="tile"><b>'+$$(mJWk)+'</b><small>Malisha 45%/wk</small></div><div class="tile"><b>'+$$(bktWk)+'</b><small>Bucket/wk</small></div></div>';
+if(bkt.length){h+='<div class="card" style="padding:12px 14px;margin-top:10px;font-size:13px"><b>Annual & Quarterly Bucket Set-Aside</b><div style="color:var(--mut);margin-top:3px">Combined: '+$$(bktWk)+'/wk · '+$$(bktFn)+'/fn ('+$$(bktFn*26)+'/yr)<br>Sanshey (55%): '+$$(bktWk*0.55)+'/wk · Malisha (45%): '+$$(bktWk*0.45)+'/wk<br>Covers: '+bkt.map(function(x){return esc(x.n)}).join(', ')+'</div></div>'}
 var showJoint=(v==='Both'||v==='Split'||v==='Sanshey'||v==='Malisha');
 if(showJoint){var jSorted=S.bills.filter(function(x){return x.who==='Split'||x.who==='Both'}).sort(function(a,c){return(a.paid?1:0)-(c.paid?1:0)||(a.ord==null?99:a.ord)-(c.ord==null?99:c.ord)||(a.due||'9').localeCompare(c.due||'9')});
-h+='<h2 style="display:flex;justify-content:space-between;align-items:baseline"><span>Joint Bills (55% / 45%)</span><small style="color:var(--mut);font-weight:400">'+$$(jFn)+'/fn · '+$$(jMo)+'/mo</small></h2>'+jSorted.map(billRow).join('')}
+h+='<h2 style="display:flex;justify-content:space-between;align-items:baseline"><span>Joint Bills (55% / 45%)</span><small style="color:var(--mut);font-weight:400">'+$$(jWk)+'/wk · '+$$(jFn)+'/fn</small></h2>'+jSorted.map(billRow).join('')}
 if(v==='Both'||v==='Malisha'){var mSorted=S.bills.filter(function(x){return x.who==='Malisha'}).sort(function(a,c){return(a.paid?1:0)-(c.paid?1:0)||(a.ord==null?99:a.ord)-(c.ord==null?99:c.ord)||(a.due||'9').localeCompare(c.due||'9')});
 h+='<h2 style="display:flex;justify-content:space-between;align-items:baseline"><span>Malisha Personal Bills</span><small style="color:var(--mut);font-weight:400">'+$$(mPWk+mSubFn/2)+'/wk · '+$$(mPFn+mSubFn)+'/fn</small></h2>'+mSorted.map(billRow).join('')}
 if(v==='Both'||v==='Sanshey'){var sSorted=S.bills.filter(function(x){return x.who==='Sanshey'}).sort(function(a,c){return(a.paid?1:0)-(c.paid?1:0)||(a.ord==null?99:a.ord)-(c.ord==null?99:c.ord)||(a.due||'9').localeCompare(c.due||'9')});
@@ -239,7 +239,7 @@ h+=addBtn('bills','Add a bill');
 if(S.user){h+='<button class="ghost" onclick="hbc(\'syncBudget\')">Sync 2027 Budget Spreadsheet Items</button>'}
 return h}
 function subs(){var SV=S.subs.filter(vis),mo=SV.reduce(function(t,x){return t+(x.a||0)*(CY[x.cyc]||1)},0),fn=SV.reduce(function(t,x){return t+toFn(x.a,x.cyc)},0);
-return '<h2>Subscriptions</h2><div class="hero" style="margin-top:0"><p style="margin:0 0 4px">'+$$(fn)+' a fortnight · '+$$(mo)+' a month</p><span style="opacity:.75;font-size:13px">'+$$(fn*26)+' a year across '+SV.length+(SV.length===1?' subscription':' subscriptions')+'</span></div>'+SV.slice().sort(function(a,b){return(a.ord==null?99:a.ord)-(b.ord==null?99:b.ord)||(renew(a)||'9').localeCompare(renew(b)||'9')}).map(function(x){if(isEd('subs',x))return form('subs',x);var r=renew(x),tn=x.trial?daysTo(x.trial):null,tr=tn!==null&&tn>=0&&tn<=7;
+return '<h2>Subscriptions</h2><div class="hero" style="margin-top:0"><p style="margin:0 0 4px">'+$$(fn/2)+' a week · '+$$(fn)+' a fortnight</p><span style="opacity:.75;font-size:13px">'+$$(mo)+' a month · '+$$(fn*26)+' a year across '+SV.length+(SV.length===1?' subscription':' subscriptions')+'</span></div>'+SV.slice().sort(function(a,b){return(a.ord==null?99:a.ord)-(b.ord==null?99:b.ord)||(renew(a)||'9').localeCompare(renew(b)||'9')}).map(function(x){if(isEd('subs',x))return form('subs',x);var r=renew(x),tn=x.trial?daysTo(x.trial):null,tr=tn!==null&&tn>=0&&tn<=7;
 return '<div class="row"><div class="em">'+ic('card')+'</div><div class="t"><b>'+esc(x.n)+'</b><small class="'+(tr?'due':'')+'">'+(tn!==null&&tn>=0?'Trial ends in '+tn+(tn===1?' day':' days'):(r?'Renews '+fd(r)+' · '+dl(r).replace('Due ','').toLowerCase():esc(x.cyc||'Fortnightly')))+(x.who?' · '+esc(x.who):'')+(x.note?' · '+esc(x.note):'')+'</small></div><b>'+$$(x.a||0)+'<small style="color:var(--mut);font-weight:400">'+(SHORT_R[x.cyc]||'/mo')+'</small></b>'+eb('subs',x.id)+'</div>'}).join('')+addBtn('subs','Add a subscription')+signNote()}
 function billsAll(){return bills()+subs()}
 function clearC(){S.chores.filter(function(x){return x.x&&vis(x)}).forEach(function(x){rm('chores',x.id)})}
@@ -259,107 +259,4 @@ function home(){var s=spent(),k=ckey(iso(T)),both=S.view==='Both',hs=S.habits.fi
 return '<div class="add" style="margin:16px 0 0"><input id="hq" placeholder="Out of something? Add it to the list" onkeydown="if(event.key===\'Enter\')qa()"><button class="act" onclick="qa()">Add</button></div>'
 +'<div class="row" style="margin-top:12px;cursor:pointer" onclick="openList()"><div class="em">'+ic('food')+'</div><div class="t"><b>Shopping list</b><small>'+(nl?nl+(nl===1?' item':' items')+' to get':'Nothing needed right now')+'</small></div><span class="chip">Open</span></div>'
 +'<h2 style="display:flex;justify-content:space-between;align-items:baseline">Habits today'+(hs.length?'<small style="color:var(--mut);font-weight:400">'+dn+' of '+hs.length+' done</small>':'')+'</h2>'
-+(hs.length?hs.map(function(h,i){var c=HC[i%5],on=h.log&&h.log[k];return '<div class="row" style="background:'+c[0]+';--hc:'+c[1]+'"><div class="t"><b>'+esc(h.n)+(both?' <small>'+esc(h.who||'')+'</small>':'')+'</b><small>'+wkn(h)+' of 7 this week</small></div><button class="hb '+(on?'on':'')+'" onclick="tickToday(\''+h.id+'\')" aria-label="'+esc(h.n)+' today">'+(on?ic('check'):'')+'</button></div>'}).join(''):em('No habits yet. Add some in Life.'))
-+'<h2>Tasks to do</h2>'+(mc.length?mc.map(function(x){return '<div class="row"><button class="ck" onclick="put(\'chores\',\''+x.id+'\',{x:true})" aria-label="Done"></button><div class="t"><b>'+esc(x.n)+'</b><small>'+esc(x.f||'')+(x.due?' · '+fd(x.due):'')+'</small></div></div>'}).join(''):em('Nothing to do right now.'))
-+'<div class="hero"><p>'+$$(Math.max(0,BUDGET-s))+' left in this week’s grocery budget</p><div class="bar"><i style="width:'+Math.min(100,s/BUDGET*100)+'%"></i></div></div>'+signNote()}
-function draw(){var ae=document.activeElement,aid=ae&&ae.id,av=ae&&ae.value,as=ae&&ae.selectionStart;var h='<div class="top"><div><small class="wb">'+(S.tab==='home'?'Welcome back':'Home Base')+'</small><h1>'+(S.tab==='home'?(S.user?S.user.n:S.me):TITLES[S.tab])+'</h1></div><div class="who" role="group" aria-label="Show items for">'+['Sanshey','Malisha','Both'].map(function(n){return '<button class="'+(S.view===n?'on':'')+'" onclick="who(\''+n+'\')">'+n+'</button>'}).join('')+'</div></div>';
-$('#app').innerHTML=h+(S.perm&&S.user?'<div class="warnbox">Permission denied for <b>'+esc(S.user.e)+'</b>. In Firebase open Firestore Database, then Rules, add this exact email and click Publish.</div>':'')+({home:home,bills:billsAll,chores:chores,food:food,subs:subs,life:life})[S.tab]();
-$('#nav').innerHTML=TABS.map(function(t){return '<button class="'+(S.tab===t[0]?'on':'')+'" onclick="go(\''+t[0]+'\')">'+ic(t[1])+(S.tab===t[0]?'<em>'+t[2]+'</em>':'')+'</button>'}).join('');if(aid){var n2=document.getElementById(aid);if(n2&&n2.tagName==='INPUT'){n2.value=av;n2.focus();try{n2.setSelectionRange(as,as)}catch(e){}}}}
-try{['rf1','rf2'].forEach(function(id){document.getElementById(id).addEventListener('change',function(){if(this.files[0])doScan(this.files[0]);this.value=''})})}catch(e){}
-draw();
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})}
-</script>
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getAuth,onAuthStateChanged,signInWithPopup,GoogleAuthProvider,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,addDoc,doc,updateDoc,deleteDoc,onSnapshot,query,orderBy,serverTimestamp,deleteField,setDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-var cfg={apiKey:"AIzaSyDqL897tOqmu93GmJGBEn6D5xsNirHxrF4",authDomain:"home-base-8b6f8.firebaseapp.com",projectId:"home-base-8b6f8",storageBucket:"home-base-8b6f8.firebasestorage.app",messagingSenderId:"895849520971",appId:"1:895849520971:web:8be0e7871003a95a26d2ce"};var app=initializeApp(cfg);
-var auth=getAuth(app);
-var db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
-var col=collection(db,'list'),unsub=null;
-function first(u){return(u.displayName||u.email||'').split(/[ @]/)[0]}
-function er(e){toast(e.code==='permission-denied'?'No permission. Check the Firestore rules.':'Error: '+e.code)}
-function fail(e){S.err=e.code==='auth/popup-closed-by-user'?'':'Sign-in failed: '+(e.code||e.message);draw()}
-function grab(){var q=new URLSearchParams(location.search).get('add');if(q){S.tab='food';S.food='list';window.hb.add(q);history.replaceState(null,'',location.pathname)}}
-window.hb={
-google:function(){S.err='';signInWithPopup(auth,new GoogleAuthProvider()).catch(fail)},
-email:function(){S.err='';signInWithEmailAndPassword(auth,document.getElementById('em').value.trim(),document.getElementById('pw').value).catch(fail)},
-out:function(){signOut(auth)},
-add:function(t){
-if(!auth.currentUser){toast('Sign in first');S.tab='food';S.food='list';draw();return}
-var by=first(auth.currentUser);
-t.split(',').forEach(function(raw){var it=parseItem(raw);if(!it.n)return;
-if(S.list.some(function(x){return!x.x&&x.t.toLowerCase()===it.n.toLowerCase()})){toast(it.n+' is already on the list');return}
-addDoc(col,{t:it.n,q:it.q,p:it.p,c:catOf(it.n),done:false,by:by,at:serverTimestamp()}).catch(function(e){toast('Couldn’t save: '+e.code)});
-toast('Added '+it.n)})},
-upd:function(a){updateDoc(doc(db,'list',a.id),a.f).catch(er)},
-set:function(a){if(!auth.currentUser){toast('Sign in first');return}if(a.id)updateDoc(doc(db,a.c,a.id),a.f).catch(er);else addDoc(collection(db,a.c),Object.assign({at:serverTimestamp(),by:first(auth.currentUser)},a.f)).catch(er)},
-rm:function(a){deleteDoc(doc(db,a.c,a.id)).catch(er)},
-habit:function(a){var f={};f['log.'+a.k]=a.v?true:deleteField();updateDoc(doc(db,'habits',a.id),f).catch(er)},
-toggle:function(x){updateDoc(doc(db,'list',x.id),{done:!x.x})},
-del:function(x){deleteDoc(doc(db,'list',x.id))},
-clear:function(){S.list.filter(function(x){return x.x}).forEach(function(x){deleteDoc(doc(db,'list',x.id))})}
-};
-var SITEKEY='6LdXC0MuAAAAAM73qgnJW8_L1p84ZbfBBmw_LRjt';
-var MODELS=['gemini-3.6-flash','gemini-2.5-flash'];
-var PROMPT='This is a photo of an Australian supermarket or food-shop receipt. Extract: store (short name such as Coles, Woolworths, Aldi), date (YYYY-MM-DD, empty string if unreadable), total (final amount paid) and every purchased product line. For each line give: n = clean readable product name with size (expand abbreviations), g = generic product name WITH size but without brand, for example full cream milk 2L, q = quantity (1 if not shown, and 1 for loose produce sold by weight), p = total price paid for that line in dollars after any line discount, c = the best category from the allowed values. Do not include subtotals, GST, rounding, loyalty points, payment or change lines.';
-window.hb.scan=async function(b64){
-var A=await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js"),B=await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-ai.js"),C=await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-app-check.js");
-var a=A.getApps().filter(function(x){return x.name==='scan2'})[0]||A.initializeApp(cfg,'scan2');if(!window._ac){window._ac=1;try{window._acI=C.initializeAppCheck(a,{provider:new C.ReCaptchaEnterpriseProvider(SITEKEY),isTokenAutoRefreshEnabled:true})}catch(e){window._acE=e;console.error(e)}}var ai=B.getAI(a,{backend:new B.GoogleAIBackend()}),Sc=B.Schema,last;
-var errs=[],schema=Sc.object({properties:{store:Sc.string(),date:Sc.string(),total:Sc.number(),items:Sc.array({items:Sc.object({properties:{n:Sc.string(),g:Sc.string(),q:Sc.number(),p:Sc.number(),c:Sc.enumString({enum:AISLES})}})})}});
-var tk='';try{if(!window._acI)throw (window._acE||new Error('App Check not started'));await C.getToken(window._acI,false);tk='App Check token OK'}catch(e){tk='NO App Check token: '+(e.code||e.message)}
-for(var i=0;i<MODELS.length;i++){try{var m=B.getGenerativeModel(ai,{model:MODELS[i],generationConfig:{responseMimeType:'application/json',responseSchema:schema}});var r=await m.generateContent([{inlineData:{mimeType:'image/jpeg',data:b64}},PROMPT]);return JSON.parse(r.response.text())}catch(e){last=e;errs.push(MODELS[i]+': '+(e.message||e.code))}}
-last.message='[build 13, '+tk+'] '+errs.join(' || ');throw last};
-var SEED=[['sanshey-gym','Gym','Sanshey'],['sanshey-meditation','Meditation','Sanshey'],['sanshey-skincare','Skincare','Sanshey'],['malisha-gym','Gym','Malisha'],['malisha-water','Water','Malisha'],['malisha-skincare','Skincare','Malisha'],['malisha-steps','5k steps','Malisha']];
-var SEED_BILLS=[
-['j-mortgage','Mortgage (from 27 Jan 2027)',1673,'Fortnightly','Split','No','Eff. 27 Jan 2027 (up from $1,588.50/fn)'],
-['j-groceries','Groceries',400,'Fortnightly','Split','No','Joint spreadsheet'],
-['j-car-ins','Car Insurance (Budget Direct)',150,'Monthly','Split','No','Updated from $89.35/fn to $150/mo'],
-['j-sushi-wet','Sushi - Wet Food',98,'Monthly','Split','No','Cat wet food (~$98/mo)'],
-['j-sushi-dry','Sushi - Dry Food (~2.5 mos)',97,'10-Weekly','Split','No','$97 every ~2.5 months (~5 fortnights)'],
-['j-sushi-litter','Sushi - Cat Litter (~6 mos)',70,'6-Monthly','Split','No','$70 every ~6 months'],
-['j-internet','Internet (Vodafone NBN)',89,'Monthly','Split','No','Vodafone NBN portion'],
-['j-electricity','Electricity (Alinta)',96.71,'Monthly','Split','No','Alinta ($96.71/mo)'],
-['j-gas','Gas (Alinta - ~2 Months)',152.69,'Bi-Monthly','Split','No','Alinta ($152.69 per 62 days)'],
-['j-water','Water (Greater Western Water)',355.2,'Quarterly','Split','Yes','Quarterly bills (~$355.20/qtr)'],
-['j-zippay','Zip Money / Zippay AC',162,'Fortnightly','Split','No','Joint spreadsheet ($162/fn)'],
-['j-medibank','Medibank',41.05,'Fortnightly','Split','No','Joint spreadsheet'],
-['j-council','Council Rates (Wyndham)',540,'Quarterly','Split','Yes','Wyndham ($540 x 4/yr)'],
-['j-house-ins','House Insurance',50,'Fortnightly','Split','Yes','Protects ~$1,200-$1,300 Apr renewal'],
-['j-car-rego','Car Rego (VicRoads)',214.5,'Quarterly','Split','Yes','Quarterly rego (~$214.50/qtr)'],
-['m-latitude','Latitude Credit Card',75,'Monthly','Malisha','No','Personal account'],
-['m-contacts','Contact Lenses',64,'Monthly','Malisha','No','Monthly subscription'],
-['m-westpac','Westpac CR Card',100,'Monthly','Malisha','No','Personal account'],
-['m-nails','Nails',50,'Monthly','Malisha','No','Personal account'],
-['m-vodafone','Mobile Plan (Vodafone Small+)',63,'Monthly','Malisha','No','Vodafone mobile plan'],
-['s-latitude','Latitude Credit Card',200,'Monthly','Sanshey','No','Personal account'],
-['s-zippay','Zippay (Personal)',100,'Monthly','Sanshey','No','Personal account'],
-['s-malisha-phone',"Malisha's New Phone",25,'Fortnightly','Sanshey','No','Paid by Sanshey under personal bills'],
-['s-gym','Gym',50,'Fortnightly','Sanshey','No','Personal expense'],
-['s-fuel','Fuel / Transport',100,'Fortnightly','Sanshey','No','Personal expense'],
-['s-sim','SIM Card',25,'Fortnightly','Sanshey','No','Personal expense']
-];
-var SEED_SUBS=[
-['m-apple','Apple Subscription',15,'Fortnightly','Malisha','Fortnightly allocation'],
-['m-amazon','Amazon Prime',10,'Fortnightly','Malisha','Fortnightly allocation'],
-['s-netflix','Netflix',17,'Fortnightly','Sanshey','Personal subscription'],
-['s-youtube','YouTube',16.99,'Fortnightly','Sanshey','Personal subscription'],
-['s-spotify','Spotify',16,'Fortnightly','Sanshey','Personal subscription']
-];
-function seed(){SEED.forEach(function(x,i){setDoc(doc(db,'habits',x[0]),{n:x[1],who:x[2],ord:i,at:serverTimestamp()},{merge:true}).catch(er)})}
-function seedBudget(notify){
-SEED_BILLS.forEach(function(x,i){setDoc(doc(db,'bills',x[0]),{n:x[1],a:x[2],rec:x[3],who:x[4],bucket:x[5],note:x[6],ord:i,at:serverTimestamp()},{merge:true}).catch(er)});
-SEED_SUBS.forEach(function(x,i){setDoc(doc(db,'subs',x[0]),{n:x[1],a:x[2],cyc:x[3],who:x[4],note:x[5],ord:i,at:serverTimestamp()},{merge:true}).catch(er)});
-if(notify)toast('Synced 2027 budget items')
-}
-window.hb.syncBudget=function(){if(!auth.currentUser){toast('Sign in first');return}seedBudget(true)};
-var COLS=['list','bills','subs','chores','receipts','habits','goals','notes','wins'],unsubs=[];
-onAuthStateChanged(auth,function(u){
-unsubs.forEach(function(f){f()});unsubs=[];S.authed=true;S.perm=false;
-S.user=u?{n:first(u),e:u.email||''}:null;
-if(u&&(S.user.n==='Sanshey'||S.user.n==='Malisha'))S.me=S.user.n;S.view=S.user.n;
-if(u){COLS.forEach(function(c){unsubs.push(onSnapshot(query(collection(db,c),orderBy('at')),function(sn){S.perm=false;S[c]=sn.docs.map(function(d){var v=d.data();return c==='list'?{id:d.id,t:v.t,x:!!v.done,by:v.by||'',q:v.q||1,p:v.p||0,c:v.c||catOf(v.t)}:Object.assign({id:d.id},v)});if(c==='habits'&&sn.empty&&!sn.metadata.fromCache)seed();if((c==='bills'||c==='subs')&&sn.empty&&!sn.metadata.fromCache)seedBudget(false);draw()},function(e){S.perm=e.code==='permission-denied';draw()}))});grab()}else{COLS.forEach(function(c){S[c]=[]})}
-draw()});
-</script>
-</body>
-</html>
++(hs.length?hs.map(function(h,i){var c=HC[i%5],on=h.log&&h.log[k];return '<div class="row" style="background:'+c[0]+';--hc:'+c[1]+'"><div class="t"><b>'+esc(h.n)+(both?' <small>'+esc(h.who||'')+'</small>':'')+'</b><small>'+wkn(h)+' of 7 this week</small></div><button
