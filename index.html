@@ -185,6 +185,39 @@ h+='<h2>Recent receipts</h2>'+S.receipts.slice().sort(function(a,b){return(b.dat
 return h}
 function addRec(){var t=val('rt'),i=val('ri');if(t){S.rec.unshift({t:t,i:i});draw()}}
 function scanRec(){S.rec.unshift({t:'Sesame noodle bowls (scanned)',i:'Soba noodles, sesame oil, cucumber, spring onion, soy sauce'});draw()}
+var SEED_BILLS=[
+['sb-j-mortgage','bills','Mortgage',1673,'Fortnightly','Split','No','From 27 Jan 2027 (was $1,588.50/fn)',1],
+['sb-j-groceries','bills','Groceries',400,'Fortnightly','Split','No','Joint spreadsheet',2],
+['sb-j-carins','bills','Car Insurance (Budget Direct)',150,'Monthly','Split','No','Was $89.35/fn',3],
+['sb-j-wetfood','bills','Sushi - Wet Food',98,'Monthly','Split','No','Cat wet food',4],
+['sb-j-dryfood','bills','Sushi - Dry Food',97,'10-Weekly','Split','No','About every 2.5 months',5],
+['sb-j-litter','bills','Sushi - Cat Litter',70,'6-Monthly','Split','No','About every 6 months',6],
+['sb-j-internet','bills','Internet (Vodafone NBN)',89,'Monthly','Split','No','NBN portion',7],
+['sb-j-electric','bills','Electricity (Alinta)',96.71,'Monthly','Split','No','Alinta bill',8],
+['sb-j-gas','bills','Gas (Alinta)',152.69,'Bi-Monthly','Split','No','About every 62 days',9],
+['sb-j-water','bills','Water (Greater Western Water)',355.2,'Quarterly','Split','Yes','Quarterly bill',10],
+['sb-j-zip','bills','Zip Money / Zippay AC',162,'Fortnightly','Split','No','Joint spreadsheet',11],
+['sb-j-medibank','bills','Medibank',41.05,'Fortnightly','Split','No','Joint spreadsheet',12],
+['sb-j-council','bills','Council Rates (Wyndham)',540,'Quarterly','Split','Yes','Quarterly instalment',13],
+['sb-j-houseins','bills','House Insurance',1300,'Yearly','Split','Yes','April renewal, about $50/fn set aside',14],
+['sb-j-rego','bills','Car Rego (VicRoads)',214.5,'Quarterly','Split','Yes','About $33/fn set aside',15],
+['sb-m-latitude','bills','Latitude Credit Card',75,'Monthly','Malisha','No','',1],
+['sb-m-lenses','bills','Contact Lenses',64,'Monthly','Malisha','No','Monthly subscription',2],
+['sb-m-westpac','bills','Westpac CR Card',100,'Monthly','Malisha','No','',3],
+['sb-m-nails','bills','Nails',50,'Monthly','Malisha','No','',4],
+['sb-m-mobile','bills','Mobile Plan (Vodafone Small+)',63,'Monthly','Malisha','No','',5],
+['sb-s-latitude','bills','Latitude Credit Card',200,'Monthly','Sanshey','No','Paid from personal account',1],
+['sb-s-zippay','bills','Zippay (Personal)',100,'Monthly','Sanshey','No','Paid from personal account',2],
+['sb-s-phone','bills','Malisha’s New Phone',25,'Fortnightly','Sanshey','No','Paid by Sanshey',3],
+['sb-s-gym','bills','Gym',50,'Fortnightly','Sanshey','No','',4],
+['sb-s-fuel','bills','Fuel / Transport',100,'Fortnightly','Sanshey','No','',5],
+['sb-s-sim','bills','SIM Card',25,'Fortnightly','Sanshey','No','',6],
+['sb-m-apple','subs','Apple Subscription',15,'Fortnightly','Malisha','','',1],
+['sb-m-prime','subs','Amazon Prime',10,'Fortnightly','Malisha','','',2],
+['sb-s-netflix','subs','Netflix',17,'Fortnightly','Sanshey','','',1],
+['sb-s-youtube','subs','YouTube',16.99,'Fortnightly','Sanshey','','',2],
+['sb-s-spotify','subs','Spotify',16,'Fortnightly','Sanshey','','',3]];
+function missingSeed(){return SEED_BILLS.filter(function(x){return!(S[x[1]]||[]).some(function(d){return d.id===x[0]})}).length}
 var FIELDS={bills:[['n','Name','text'],['a','Amount','number'],['due','Due date','date'],['who','Who pays','sel',['Split','Sanshey','Malisha']],['rec','Repeats','sel',['Fortnightly','Monthly','Bi-Monthly','10-Weekly','Quarterly','6-Monthly','Weekly','Yearly','One-off']],['bucket','Lumpy bill bucket (auto-set-aside)','sel',['No','Yes']],['note','Notes or reference','text']],subs:[['n','Name','text'],['a','Amount','number'],['cyc','Billed','sel',['Fortnightly','Monthly','Yearly','Weekly']],['due','Next renewal','date'],['who','Who pays or uses it','sel',['Sanshey','Malisha','Both']],['trial','Free trial ends (optional)','date'],['note','Notes','text']],habits:[['n','Habit','text'],['who','For','sel',['Sanshey','Malisha']]],goals:[['n','Goal','text'],['due','Deadline','date'],['p','Progress (%)','number'],['who','For','sel',['Both','Sanshey','Malisha']]],chores:[['n','Task','text'],['who','Assigned to','sel',['Sanshey','Malisha']],['f','Repeats','sel',['Weekly','Daily','Fortnightly','Monthly','One-off']],['due','Due date','date'],['time','Due time','time']]};
 var CY={Weekly:52/12,Fortnightly:26/12,Monthly:1,'Bi-Monthly':0.5,'10-Weekly':5.2/12,Quarterly:1/3,'6-Monthly':1/6,Yearly:1/12};
 var FN_MULT={Weekly:2,Fortnightly:1,Monthly:12/26,'Bi-Monthly':6/26,'10-Weekly':1/5,Quarterly:4/26,'6-Monthly':2/26,Yearly:1/26,'One-off':0};
@@ -236,7 +269,7 @@ h+='<h2 style="display:flex;justify-content:space-between;align-items:baseline">
 if(v==='Both'||v==='Sanshey'){var sSorted=S.bills.filter(function(x){return x.who==='Sanshey'}).sort(function(a,c){return(a.paid?1:0)-(c.paid?1:0)||(a.ord==null?99:a.ord)-(c.ord==null?99:c.ord)||(a.due||'9').localeCompare(c.due||'9')});
 h+='<h2 style="display:flex;justify-content:space-between;align-items:baseline"><span>Sanshey Personal Bills</span><small style="color:var(--mut);font-weight:400">'+$$(sPWk+sSubFn/2)+'/wk · '+$$(sPFn+sSubFn)+'/fn</small></h2>'+sSorted.map(billRow).join('')}
 h+=addBtn('bills','Add a bill');
-if(S.user){h+='<button class="ghost" onclick="hbc(\'syncBudget\')">Sync 2027 Budget Spreadsheet Items</button>'}
+if(S.user&&missingSeed()>0){h+='<button class="ghost" onclick="hbc(\'syncBudget\')">Add your 2027 budget items ('+missingSeed()+' to add)</button>'}
 return h}
 function subs(){var SV=S.subs.filter(vis),mo=SV.reduce(function(t,x){return t+(x.a||0)*(CY[x.cyc]||1)},0),fn=SV.reduce(function(t,x){return t+toFn(x.a,x.cyc)},0);
 return '<h2>Subscriptions</h2><div class="hero" style="margin-top:0"><p style="margin:0 0 4px">'+$$(fn/2)+' a week · '+$$(fn)+' a fortnight</p><span style="opacity:.75;font-size:13px">'+$$(mo)+' a month · '+$$(fn*26)+' a year across '+SV.length+(SV.length===1?' subscription':' subscriptions')+'</span></div>'+SV.slice().sort(function(a,b){return(a.ord==null?99:a.ord)-(b.ord==null?99:b.ord)||(renew(a)||'9').localeCompare(renew(b)||'9')}).map(function(x){if(isEd('subs',x))return form('subs',x);var r=renew(x),tn=x.trial?daysTo(x.trial):null,tr=tn!==null&&tn>=0&&tn<=7;
@@ -259,4 +292,68 @@ function home(){var s=spent(),k=ckey(iso(T)),both=S.view==='Both',hs=S.habits.fi
 return '<div class="add" style="margin:16px 0 0"><input id="hq" placeholder="Out of something? Add it to the list" onkeydown="if(event.key===\'Enter\')qa()"><button class="act" onclick="qa()">Add</button></div>'
 +'<div class="row" style="margin-top:12px;cursor:pointer" onclick="openList()"><div class="em">'+ic('food')+'</div><div class="t"><b>Shopping list</b><small>'+(nl?nl+(nl===1?' item':' items')+' to get':'Nothing needed right now')+'</small></div><span class="chip">Open</span></div>'
 +'<h2 style="display:flex;justify-content:space-between;align-items:baseline">Habits today'+(hs.length?'<small style="color:var(--mut);font-weight:400">'+dn+' of '+hs.length+' done</small>':'')+'</h2>'
-+(hs.length?hs.map(function(h,i){var c=HC[i%5],on=h.log&&h.log[k];return '<div class="row" style="background:'+c[0]+';--hc:'+c[1]+'"><div class="t"><b>'+esc(h.n)+(both?' <small>'+esc(h.who||'')+'</small>':'')+'</b><small>'+wkn(h)+' of 7 this week</small></div><button
++(hs.length?hs.map(function(h,i){var c=HC[i%5],on=h.log&&h.log[k];return '<div class="row" style="background:'+c[0]+';--hc:'+c[1]+'"><div class="t"><b>'+esc(h.n)+(both?' <small>'+esc(h.who||'')+'</small>':'')+'</b><small>'+wkn(h)+' of 7 this week</small></div><button class="hb '+(on?'on':'')+'" onclick="tickToday(\''+h.id+'\')" aria-label="'+esc(h.n)+' today">'+(on?ic('check'):'')+'</button></div>'}).join(''):em('No habits yet. Add some in Life.'))
++'<h2>Tasks to do</h2>'+(mc.length?mc.map(function(x){return '<div class="row"><button class="ck" onclick="put(\'chores\',\''+x.id+'\',{x:true})" aria-label="Done"></button><div class="t"><b>'+esc(x.n)+'</b><small>'+esc(x.f||'')+(x.due?' · '+fd(x.due):'')+'</small></div></div>'}).join(''):em('Nothing to do right now.'))
++'<div class="hero"><p>'+$$(Math.max(0,BUDGET-s))+' left in this week’s grocery budget</p><div class="bar"><i style="width:'+Math.min(100,s/BUDGET*100)+'%"></i></div></div>'+signNote()}
+function draw(){var ae=document.activeElement,aid=ae&&ae.id,av=ae&&ae.value,as=ae&&ae.selectionStart;var h='<div class="top"><div><small class="wb">'+(S.tab==='home'?'Welcome back':'Home Base')+'</small><h1>'+(S.tab==='home'?(S.user?S.user.n:S.me):TITLES[S.tab])+'</h1></div><div class="who" role="group" aria-label="Show items for">'+['Sanshey','Malisha','Both'].map(function(n){return '<button class="'+(S.view===n?'on':'')+'" onclick="who(\''+n+'\')">'+n+'</button>'}).join('')+'</div></div>';
+$('#app').innerHTML=h+(S.perm&&S.user?'<div class="warnbox">Permission denied for <b>'+esc(S.user.e)+'</b>. In Firebase open Firestore Database, then Rules, add this exact email and click Publish.</div>':'')+({home:home,bills:billsAll,chores:chores,food:food,subs:subs,life:life})[S.tab]();
+$('#nav').innerHTML=TABS.map(function(t){return '<button class="'+(S.tab===t[0]?'on':'')+'" onclick="go(\''+t[0]+'\')">'+ic(t[1])+(S.tab===t[0]?'<em>'+t[2]+'</em>':'')+'</button>'}).join('');if(aid){var n2=document.getElementById(aid);if(n2&&n2.tagName==='INPUT'){n2.value=av;n2.focus();try{n2.setSelectionRange(as,as)}catch(e){}}}}
+try{['rf1','rf2'].forEach(function(id){document.getElementById(id).addEventListener('change',function(){if(this.files[0])doScan(this.files[0]);this.value=''})})}catch(e){}
+draw();
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})}
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithPopup,GoogleAuthProvider,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,addDoc,doc,updateDoc,deleteDoc,onSnapshot,query,orderBy,serverTimestamp,deleteField,setDoc,getDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+var cfg={apiKey:"AIzaSyDqL897tOqmu93GmJGBEn6D5xsNirHxrF4",authDomain:"home-base-8b6f8.firebaseapp.com",projectId:"home-base-8b6f8",storageBucket:"home-base-8b6f8.firebasestorage.app",messagingSenderId:"895849520971",appId:"1:895849520971:web:8be0e7871003a95a26d2ce"};var app=initializeApp(cfg);
+var auth=getAuth(app);
+var db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
+var col=collection(db,'list'),unsub=null;
+function first(u){return(u.displayName||u.email||'').split(/[ @]/)[0]}
+function er(e){toast(e.code==='permission-denied'?'No permission. Check the Firestore rules.':'Error: '+e.code)}
+function fail(e){S.err=e.code==='auth/popup-closed-by-user'?'':'Sign-in failed: '+(e.code||e.message);draw()}
+function grab(){var q=new URLSearchParams(location.search).get('add');if(q){S.tab='food';S.food='list';window.hb.add(q);history.replaceState(null,'',location.pathname)}}
+window.hb={
+google:function(){S.err='';signInWithPopup(auth,new GoogleAuthProvider()).catch(fail)},
+email:function(){S.err='';signInWithEmailAndPassword(auth,document.getElementById('em').value.trim(),document.getElementById('pw').value).catch(fail)},
+out:function(){signOut(auth)},
+add:function(t){
+if(!auth.currentUser){toast('Sign in first');S.tab='food';S.food='list';draw();return}
+var by=first(auth.currentUser);
+t.split(',').forEach(function(raw){var it=parseItem(raw);if(!it.n)return;
+if(S.list.some(function(x){return!x.x&&x.t.toLowerCase()===it.n.toLowerCase()})){toast(it.n+' is already on the list');return}
+addDoc(col,{t:it.n,q:it.q,p:it.p,c:catOf(it.n),done:false,by:by,at:serverTimestamp()}).catch(function(e){toast('Couldn’t save: '+e.code)});
+toast('Added '+it.n)})},
+upd:function(a){updateDoc(doc(db,'list',a.id),a.f).catch(er)},
+set:function(a){if(!auth.currentUser){toast('Sign in first');return}if(a.id)updateDoc(doc(db,a.c,a.id),a.f).catch(er);else addDoc(collection(db,a.c),Object.assign({at:serverTimestamp(),by:first(auth.currentUser)},a.f)).catch(er)},
+rm:function(a){deleteDoc(doc(db,a.c,a.id)).catch(er)},
+syncBudget:function(){if(!auth.currentUser){toast('Sign in first');return}
+var n=0,k=0;Promise.all(window.SEED_BILLS.map(function(x){var r=doc(db,x[1],x[0]);return getDoc(r).then(function(d){if(d.exists()){k++;return}n++;var f={n:x[2],a:x[3],who:x[5],note:x[7],ord:x[8],at:serverTimestamp(),by:'Budget spreadsheet'};if(x[1]==='bills'){f.rec=x[4];f.bucket=x[6]}else f.cyc=x[4];return setDoc(r,f)})})).then(function(){toast('Added '+n+' items'+(k?', '+k+' already there':''))}).catch(er)},
+habit:function(a){var f={};f['log.'+a.k]=a.v?true:deleteField();updateDoc(doc(db,'habits',a.id),f).catch(er)},
+toggle:function(x){updateDoc(doc(db,'list',x.id),{done:!x.x})},
+del:function(x){deleteDoc(doc(db,'list',x.id))},
+clear:function(){S.list.filter(function(x){return x.x}).forEach(function(x){deleteDoc(doc(db,'list',x.id))})}
+};
+var SITEKEY='6LdXC0MuAAAAAM73qgnJW8_L1p84ZbfBBmw_LRjt';
+var MODELS=['gemini-3.6-flash','gemini-2.5-flash'];
+var PROMPT='This is a photo of an Australian supermarket or food-shop receipt. Extract: store (short name such as Coles, Woolworths, Aldi), date (YYYY-MM-DD, empty string if unreadable), total (final amount paid) and every purchased product line. For each line give: n = clean readable product name with size (expand abbreviations), g = generic product name WITH size but without brand, for example full cream milk 2L, q = quantity (1 if not shown, and 1 for loose produce sold by weight), p = total price paid for that line in dollars after any line discount, c = the best category from the allowed values. Do not include subtotals, GST, rounding, loyalty points, payment or change lines.';
+window.hb.scan=async function(b64){
+var A=await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js"),B=await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-ai.js"),C=await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-app-check.js");
+var a=A.getApps().filter(function(x){return x.name==='scan2'})[0]||A.initializeApp(cfg,'scan2');if(!window._ac){window._ac=1;try{window._acI=C.initializeAppCheck(a,{provider:new C.ReCaptchaEnterpriseProvider(SITEKEY),isTokenAutoRefreshEnabled:true})}catch(e){window._acE=e;console.error(e)}}var ai=B.getAI(a,{backend:new B.GoogleAIBackend()}),Sc=B.Schema,last;
+var errs=[],schema=Sc.object({properties:{store:Sc.string(),date:Sc.string(),total:Sc.number(),items:Sc.array({items:Sc.object({properties:{n:Sc.string(),g:Sc.string(),q:Sc.number(),p:Sc.number(),c:Sc.enumString({enum:AISLES})}})})}});
+var tk='';try{if(!window._acI)throw (window._acE||new Error('App Check not started'));await C.getToken(window._acI,false);tk='App Check token OK'}catch(e){tk='NO App Check token: '+(e.code||e.message)}
+for(var i=0;i<MODELS.length;i++){try{var m=B.getGenerativeModel(ai,{model:MODELS[i],generationConfig:{responseMimeType:'application/json',responseSchema:schema}});var r=await m.generateContent([{inlineData:{mimeType:'image/jpeg',data:b64}},PROMPT]);return JSON.parse(r.response.text())}catch(e){last=e;errs.push(MODELS[i]+': '+(e.message||e.code))}}
+last.message='[build 13, '+tk+'] '+errs.join(' || ');throw last};
+var SEED=[['sanshey-gym','Gym','Sanshey'],['sanshey-meditation','Meditation','Sanshey'],['sanshey-skincare','Skincare','Sanshey'],['malisha-gym','Gym','Malisha'],['malisha-water','Water','Malisha'],['malisha-skincare','Skincare','Malisha'],['malisha-steps','5k steps','Malisha']];
+function seed(){SEED.forEach(function(x,i){setDoc(doc(db,'habits',x[0]),{n:x[1],who:x[2],ord:i,at:serverTimestamp()},{merge:true}).catch(er)})}
+var COLS=['list','bills','subs','chores','receipts','habits','goals','notes','wins'],unsubs=[];
+onAuthStateChanged(auth,function(u){
+unsubs.forEach(function(f){f()});unsubs=[];S.authed=true;S.perm=false;
+S.user=u?{n:first(u),e:u.email||''}:null;
+if(u&&(S.user.n==='Sanshey'||S.user.n==='Malisha'))S.me=S.user.n;S.view=S.user.n;
+if(u){COLS.forEach(function(c){unsubs.push(onSnapshot(query(collection(db,c),orderBy('at')),function(sn){S.perm=false;S[c]=sn.docs.map(function(d){var v=d.data();return c==='list'?{id:d.id,t:v.t,x:!!v.done,by:v.by||'',q:v.q||1,p:v.p||0,c:v.c||catOf(v.t)}:Object.assign({id:d.id},v)});if(c==='habits'&&sn.empty&&!sn.metadata.fromCache)seed();draw()},function(e){S.perm=e.code==='permission-denied';draw()}))});grab()}else{COLS.forEach(function(c){S[c]=[]})}
+draw()});
+</script>
+</body>
+</html>
